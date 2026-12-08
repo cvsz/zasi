@@ -8,7 +8,10 @@ from backend.arin.knowledge import (
     ZKnowbaseReadClient,
     ZKnowbaseReadContract,
 )
-from backend.arin.knowledge_runtime import KnowledgeRuntimeConsumer, KnowledgeRuntimeContext
+from backend.arin.knowledge_runtime import (
+    KnowledgeRuntimeConsumer,
+    KnowledgeRuntimeContext,
+)
 
 
 def _client(handler, *, tenant="tenant-a"):

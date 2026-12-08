@@ -4,8 +4,8 @@ Subsystem #101: Validates Novikov self-consistency principles, avoids bootstrap
 paradoxes in distributed counterfactual planning, and verifies chronology protection
 conjectures in quantum retrocausality algorithms and superposed timeline branches.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class CausalityLoopAuditReport:

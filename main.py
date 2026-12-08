@@ -1,32 +1,67 @@
 #!/usr/bin/env python3
 from src import (
-    SystemState, SymbolicVerifier, NeuralSpeculator, NeuralSymbolicReasoner,
-    OptimizationCandidate, RSIController, Proposal, DynamicHypergraphMemory,
-    PersistentHypergraphStorage, MCTSPlanner, AlignmentGovernor, AdversarialDebateArena,
-    ActionActuatorEngine, JITMicrokernelSynthesizer, InterconnectFabric, ComputeNode,
-    AutonomousSuperintelligenceDaemon, ZASIWebServer, DistributedWorkerPool,
-    RaftConsensusCoordinator, FoundationModelAdapter, LeanTheoremProverBridge,
-    AdversarialStressTester, AutonomousSelfCompiler, CausalDiscoveryEngine,
-    MultiAgentGameSolver, CryptographicInvariantLedger, QuantumThermodynamicOptimizer,
-    P2PGossipSwarm, AutonomousCodeSynthesizer, MicroVMSandbox, ZeroKnowledgeProofEngine,
-    ModelEpistemicProtocol, DysonComputeOrchestrator, ComputeConstellation,
-    JAVISVoiceMultimodalInterface, AudioWaveformPacket, MultimodalVisualFrame,
-    RoboticsIoTController, OSTelemetrySupervisor, MultiPersonaTacticalSwarm,
-    NeuralAudioVoiceEngine, ArcReactorEnergyOptimizer, GitSelfEvolutionManager,
-    WebXRSpatialHUDStreamer, SpatialGestureEvent, AutonomousAGIBenchmarkSuite,
-    HyperscaleCXLFabricManager, SpaceLagrangeMeshOrchestrator, BiologicalSimulationEngine,
-    FusionTokamakOptimizer, PlanetaryClimateActuator, OpticalBCINeuralBus,
-    SyntheticGalaxySimulator, QuantumGravitySpacetimeEngine, MolecularNanofabAssembler,
-    HyperspatialTopologyRouter, UniversalTelemetryMesh, QiskitQuantumBridge,
-    NVIDIAGPUTelemetrySupervisor, MCPProtocolServer, MCPStdioTransport, MCPSSETransport,
-    QuantumAnnealingEngine, HyperscaleClusterOrchestrator, PolyglotSelfEvolvingCodeGen,
-    AutonomousAGIEvalArena, RecursiveZKSNARKProver, PlanetaryConsciousnessGrid,
-    HyperscaleMoERouter, AutonomousCyberRedTeam, SpaceSolarSwarmDirector,
-    MultiverseTelepathicNexus, OmniversalSingularityCore,
-    GovernanceVerifierEngine, ProvableAlignmentAuditor,
-    SelfEvolvingASIRuntime, TranscendentalLogicProver,
-    CounterfactualWorldSimulator
+    AdversarialDebateArena,
+    AlignmentGovernor,
+    ArcReactorEnergyOptimizer,
+    AutonomousAGIEvalArena,
+    AutonomousCyberRedTeam,
+    AutonomousSuperintelligenceDaemon,
+    BiologicalSimulationEngine,
+    ComputeConstellation,
+    CryptographicInvariantLedger,
+    DynamicHypergraphMemory,
+    DysonComputeOrchestrator,
+    FusionTokamakOptimizer,
+    GitSelfEvolutionManager,
+    GovernanceVerifierEngine,
+    HyperscaleClusterOrchestrator,
+    HyperscaleCXLFabricManager,
+    HyperscaleMoERouter,
+    HyperspatialTopologyRouter,
+    JAVISVoiceMultimodalInterface,
+    MCPProtocolServer,
+    MCTSPlanner,
+    ModelEpistemicProtocol,
+    MolecularNanofabAssembler,
+    MultimodalVisualFrame,
+    MultiPersonaTacticalSwarm,
+    MultiverseTelepathicNexus,
+    NeuralAudioVoiceEngine,
+    NeuralSpeculator,
+    NeuralSymbolicReasoner,
+    NVIDIAGPUTelemetrySupervisor,
+    OmniversalSingularityCore,
+    OpticalBCINeuralBus,
+    OptimizationCandidate,
+    OSTelemetrySupervisor,
+    P2PGossipSwarm,
+    PersistentHypergraphStorage,
+    PlanetaryClimateActuator,
+    PlanetaryConsciousnessGrid,
+    PolyglotSelfEvolvingCodeGen,
+    Proposal,
+    ProvableAlignmentAuditor,
+    QiskitQuantumBridge,
+    QuantumAnnealingEngine,
+    QuantumGravitySpacetimeEngine,
+    QuantumThermodynamicOptimizer,
+    RecursiveZKSNARKProver,
+    RoboticsIoTController,
+    RSIController,
+    SelfEvolvingASIRuntime,
+    SpaceLagrangeMeshOrchestrator,
+    SpaceSolarSwarmDirector,
+    SpatialGestureEvent,
+    SymbolicVerifier,
+    SyntheticGalaxySimulator,
+    SystemState,
+    TranscendentalLogicProver,
+    UniversalTelemetryMesh,
+    WebXRSpatialHUDStreamer,
+    ZASIWebServer,
+    ZeroKnowledgeProofEngine,
 )
+
 
 def legacy_demo_main():
     print(
@@ -83,7 +118,7 @@ def legacy_demo_main():
     # 8. J.A.R.V.I.S. / F.R.I.D.A.Y. / E.D.I.T.H. Tactical Swarm
     swarm = MultiPersonaTacticalSwarm()
     reports = swarm.execute_tactical_assessment("Apex Core", {"x": 20, "y": 30})
-    print(f"\n[8. Tactical Swarm]")
+    print("\n[8. Tactical Swarm]")
     for pid, r in reports.items():
         print(f"  • [{pid}] {r.directive_status} | {r.tactical_analysis}")
 
@@ -1257,13 +1292,13 @@ def legacy_demo_main():
     print(f"\n[44. J.A.R.V.I.S. Outro] \"{outro.spoken_text}\"")
 
     print("\n===================================================================")
-    print(f"  ZASI v30.0.0-apex-prime       | ALL 168 SUBSYSTEMS ONLINE")
+    print("  ZASI v30.0.0-apex-prime       | ALL 168 SUBSYSTEMS ONLINE")
     print(f"  Active Version:  {rsi.current_version}")
     print(f"  Speedup Factor:  {upgrade.speedup_factor}×")
     print(f"  SWE-Bench Pass:  {ar2.swe_bench_pass_rate_pct}%")
     print(f"  Energy Output:   {ast2.core_output_gigawatts:.3f} GW")
     print(f"  Compute Fabric:  {dflops:.1f} ExaFLOPs")
-    print(f"  Tests Passed:    165/165")
+    print("  Tests Passed:    165/165")
     print(f"  Final State:     {state.variables}")
     print("===================================================================")
 

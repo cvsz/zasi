@@ -1,30 +1,44 @@
 """
 ZASI Backend Integration Test Suite (REST & MCP & Telemetry & OpenAPI)
 """
-import unittest
+import json
+import os
+import socket
 import threading
 import time
-import json
-import urllib.request
+import unittest
 import urllib.error
-import socket
-import os
+import urllib.request
+
 os.environ.setdefault("ZASI_ENABLE_LEGACY_COMPAT", "yes")
-from backend.server import run_backend, HOST
+from backend.server import run_backend
+
+
+def _find_free_port():
+    """Return a free TCP port on localhost."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        s.bind(('', 0))
+        return s.getsockname()[1]
+
 
 class TestZASIBackendIntegration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.port = 18080
+        cls.port = _find_free_port()
         cls.server_thread = threading.Thread(
             target=run_backend,
             kwargs={"port": cls.port},
             daemon=True
         )
         cls.server_thread.start()
-        
-        # Poll until server is responding cleanly
-        for _ in range(30):
+
+        # Poll until server is responding or thread has died
+        for _ in range(50):
+            if not cls.server_thread.is_alive():
+                raise RuntimeError(
+                    f"Backend server thread died before accepting connections on port {cls.port}"
+                )
             try:
                 with socket.create_connection(("127.0.0.1", cls.port), timeout=0.5):
                     break

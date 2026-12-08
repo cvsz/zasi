@@ -5,7 +5,8 @@ learning to discover novel stable crystal structures, predict band gaps, superco
 Tc, and mechanical properties for next-generation materials.
 """
 from dataclasses import dataclass
-from typing import List, Dict
+from typing import Dict
+
 
 @dataclass
 class MaterialsDiscoveryReport:

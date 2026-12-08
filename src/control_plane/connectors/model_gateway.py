@@ -15,7 +15,6 @@ from urllib.request import Request, urlopen
 
 from ..orchestration.agent_models import ModelSelection, canonicalize_action_payload
 
-
 _SIMULATOR_NAME = "deterministic_simulator"
 
 

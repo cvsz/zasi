@@ -4,8 +4,8 @@ Subsystem #149: Models complex thermodynamic phase transitions across exoplaneta
 atmospheres, coordinating orbital solar mirrors, biological methanogenesis, and
 fluorocarbon greenhouse gas injection to terraform Mars, Venus, or exoplanets in decades.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class TerraformingProjectReport:

@@ -13,7 +13,6 @@ from .storage import (
     _prepare_private_sqlite_path,
 )
 
-
 _ORIGINAL_COMPLETE_TASK = ControlPlaneStore.complete_task
 _ORIGINAL_COMPLETE_TASK_RUN = ControlPlaneStore.complete_task_run
 _ORIGINAL_APPEND_AUDITED_EVENT_LOCKED = ControlPlaneStore._append_audited_event_locked
@@ -134,7 +133,6 @@ ControlPlaneStore._append_audited_event_locked = staticmethod(
 )
 
 from .postgres_storage import PostgresControlPlaneStore
-
 
 __all__ = [
     "CURRENT_SCHEMA_VERSION",

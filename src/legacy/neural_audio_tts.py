@@ -3,7 +3,8 @@ Local Neural Audio TTS & "Hey Javis" Wake-Word Engine
 """
 import time
 from dataclasses import dataclass
-from typing import Optional, Dict, Any
+from typing import Any, Dict
+
 
 @dataclass
 class WakeWordEvent:

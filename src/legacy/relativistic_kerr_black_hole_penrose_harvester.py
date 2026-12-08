@@ -4,8 +4,8 @@ Subsystem #155: Simulates magnetohydrodynamic plasma particle injection into the
 ergosphere of rotating Kerr black holes, harvesting rotational energy via the Penrose
 mechanism and superradiant scattering with thermodynamic energy gain factors exceeding 120.7%.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class PenroseHarvesterReport:

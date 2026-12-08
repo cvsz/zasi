@@ -4,8 +4,8 @@ Subsystem #142: Tracks over 500,000 space debris fragments in Low Earth Orbit (L
 using ground-and-space lasers to exert photon radiation pressure / surface ablation,
 safely de-orbiting debris without fragment creation to prevent Kessler Syndrome.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class OrbitalDebrisSweeperReport:

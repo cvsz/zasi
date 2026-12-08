@@ -4,8 +4,8 @@ Subsystem #125: Designs extremophile synthetic tardigrade-class micro-organisms,
 nanobiospheres, and radiation-shielded bio-encapsulated seed payloads targeted
 for autonomous biological genesis across terraformable exoplanetary surfaces.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class PanspermiaMissionReport:

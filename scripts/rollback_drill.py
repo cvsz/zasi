@@ -13,11 +13,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from dataclasses import dataclass
 import re
 import secrets
 import sys
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 from urllib.parse import parse_qs, quote, urlsplit, urlunsplit
@@ -34,7 +34,6 @@ from scripts.backup_control_plane import (
 )
 from src.control_plane.storage.backup import encrypt_file, open_sealed
 from src.control_plane.storage.postgres_storage import PostgresControlPlaneStore
-
 
 _EPHEMERAL_DATABASE_RE = re.compile(r"^zasi_rollback_drill_[0-9a-f]{16}$")
 

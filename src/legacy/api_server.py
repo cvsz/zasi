@@ -7,12 +7,13 @@ explicit bearer token. Every compatibility route requires that token.
 """
 import hmac
 import http.server
-import socketserver
 import json
+import socketserver
 import threading
 import time
 from html import escape
-from typing import Dict, Any, List, Optional
+from typing import Any, Dict, List, Optional
+
 
 class ZASIWebServer:
     def __init__(self, system_daemon, port: int = 8080, api_token: Optional[str] = None):

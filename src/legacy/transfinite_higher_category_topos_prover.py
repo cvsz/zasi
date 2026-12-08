@@ -4,8 +4,8 @@ Subsystem #159: Formalizes $(\infty, 1)$-topos theory, derived algebraic geometr
 and motivic cohomology, proving transfinite mathematical conjectures beyond ZFC
 with automated higher-inductive type theory and Voevodsky univalence axiom.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class HigherToposReport:

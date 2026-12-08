@@ -1,14 +1,15 @@
 r"""
 Continuous Autonomous Telemetry & Adaptive Optimizer Loop
 """
-import time
-from typing import Callable, List
-from .schemas import SystemState, Proposal
+from typing import List
+
 from .cognitive_core import NeuralSymbolicReasoner
-from .mcts_planner import MCTSPlanner
 from .governance import AlignmentGovernor
-from .rsi_engine import RSIController, OptimizationCandidate
+from .mcts_planner import MCTSPlanner
 from .multi_agent_debate import AdversarialDebateArena
+from .rsi_engine import RSIController
+from .schemas import SystemState
+
 
 class AutonomousSuperintelligenceDaemon:
     def __init__(
@@ -32,11 +33,11 @@ class AutonomousSuperintelligenceDaemon:
     def step(self) -> dict:
         """Executes one fully audited, debated, and self-improving cognitive tick."""
         tick_log = {"version": self.rsi_engine.current_version, "initial_state": dict(self.state.variables)}
-        
+
         # 1. Speculate & MCTS Search
         candidates = self.reasoner.speculator.propose_candidates(self.state)
         best_proposal = self.planner.search(self.state, candidates)
-        
+
         if not best_proposal:
             tick_log["status"] = "NO_VALID_PROPOSAL"
             return tick_log

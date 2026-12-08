@@ -4,8 +4,9 @@ Subsystem #84: Full autonomous SOC: real-time SIEM event correlation (1B events/
 AI-driven threat hunting, zero-trust enforcement, MITRE ATT&CK mapping, automated
 SOAR playbook execution, and adversarial APT simulation for red/blue team fusion.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import Dict, List
+
 
 @dataclass
 class SOCIncidentReport:

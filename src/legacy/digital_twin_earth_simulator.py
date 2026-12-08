@@ -4,8 +4,9 @@ Subsystem #87: Planet-scale digital twin integrating 2B+ IoT sensors, satellite
 imagery (SAR/optical/hyperspectral), real-time infrastructure telemetry, urban
 dynamics, population movement, and multi-hazard early warning systems at 1m resolution.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict, Tuple
+from dataclasses import dataclass
+from typing import Dict, List
+
 
 @dataclass
 class DigitalTwinEarthSnapshot:

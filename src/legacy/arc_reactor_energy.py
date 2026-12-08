@@ -2,7 +2,7 @@ r"""
 Arc Reactor Thermodynamic Energy & Supercomputing Optimizer
 """
 from dataclasses import dataclass
-from typing import Dict, Any
+
 
 @dataclass
 class ArcReactorStatus:

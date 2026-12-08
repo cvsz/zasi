@@ -4,8 +4,8 @@ Subsystem #158: Maps eternal cosmic inflation bubble universes across the $10^{5
 vacua string theory landscape, computing bubble nucleation tunneling rates,
 cosmological constants ($\Lambda$), and cross-universe Casimir entanglement bridges.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class MultiverseTopologistReport:

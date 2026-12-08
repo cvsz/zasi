@@ -4,7 +4,7 @@ Simulates 4D Planck-scale spacetime triangulations, Hawking black hole evaporati
 and holographic AdS/CFT boundary dictionary mapping under Wheeler-DeWitt constraints.
 """
 from dataclasses import dataclass
-from typing import Dict, Any
+
 
 @dataclass
 class SpacetimeManifoldState:

@@ -2,8 +2,8 @@ import threading
 import unittest
 from datetime import datetime, timezone
 
-from src.control_plane.storage import ControlPlaneStore
 from src.control_plane.execution.worker import OutboxWorker
+from src.control_plane.storage import ControlPlaneStore
 
 
 class OutboxWorkerTests(unittest.TestCase):

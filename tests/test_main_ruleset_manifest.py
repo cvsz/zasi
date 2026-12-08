@@ -3,7 +3,6 @@ from pathlib import Path
 
 from scripts.production_go_gate import validate_governance
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 

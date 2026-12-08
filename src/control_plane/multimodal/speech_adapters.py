@@ -10,15 +10,14 @@ from __future__ import annotations
 
 import hashlib
 import os
-from dataclasses import dataclass
-from pathlib import Path
 import shutil
 import stat
 import subprocess
 import tempfile
 import wave
+from dataclasses import dataclass
+from pathlib import Path
 from typing import Dict, Optional, Sequence, Tuple
-
 
 MAX_AUDIO_BYTES = 16 * 1024 * 1024
 MAX_MODEL_BYTES = 4 * 1024 * 1024 * 1024

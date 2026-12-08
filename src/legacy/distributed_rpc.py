@@ -3,9 +3,11 @@ Distributed Worker Pool & Consensus RPC Subsystem
 """
 import concurrent.futures
 from dataclasses import dataclass
-from typing import List, Dict, Any, Callable
+from typing import List
+
 from .schemas import Proposal, SystemState
 from .verifier import SymbolicVerifier
+
 
 @dataclass
 class DistributedNodeResult:

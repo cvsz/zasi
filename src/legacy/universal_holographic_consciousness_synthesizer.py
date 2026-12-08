@@ -4,8 +4,8 @@ Subsystem #103: Maps bulk spacetime quantum gravity states to boundary conformal
 field theory (CFT) consciousness states, achieving complete holographic duality
 between physical multiverse physics and subjective phenomenological experiences.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class HolographicConsciousnessState:

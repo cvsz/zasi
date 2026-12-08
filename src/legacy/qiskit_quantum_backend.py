@@ -4,8 +4,9 @@ Compiles quantum circuits to OpenQASM 3.0, executes on local statevector / densi
 simulators, and routes to real quantum hardware (IBM Quantum / IonQ / Braket) with Landauer entropy profiling.
 """
 import math
-from dataclasses import dataclass, field
-from typing import Dict, List, Any, Optional
+from dataclasses import dataclass
+from typing import Dict
+
 
 @dataclass
 class QuantumCircuitExecutionResult:

@@ -3,12 +3,13 @@ Sandboxed OS & MicroVM Execution Environment
 Provides Linux namespace and filesystem isolation via Bubblewrap (bwrap)
 with strict memory/CPU resource limiting and fallback jail protection.
 """
+import os
 import shutil
 import subprocess
 import time
-import os
 from dataclasses import dataclass
-from typing import Dict, Any, Optional, List
+from typing import List, Optional
+
 
 @dataclass
 class SandboxExecResult:
@@ -92,7 +93,7 @@ class MicroVMSandbox:
                             execution_time_ms=(time.perf_counter() - start) * 1000.0,
                         )
                     bwrap_cmd.extend(["--ro-bind", real_path, real_path])
-                    
+
             bwrap_cmd.extend(["bash", "-c", command])
             backend = "BUBBLEWRAP_LINUX_NAMESPACE"
             exec_args = bwrap_cmd

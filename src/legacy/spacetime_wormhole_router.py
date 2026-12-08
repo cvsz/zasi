@@ -2,8 +2,9 @@ r"""
 Subsystem #175: Hyperbolic Spacetime Geodesic Wormhole Router
 Traversable Morris-Thorne metric geometry stress-energy calculations.
 """
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
+
 
 @dataclass
 class WormholeGeodesicReport:

@@ -5,17 +5,17 @@ import time
 import unittest
 from unittest.mock import Mock, patch
 
+from src.control_plane.connectors import egress as egress_module
 from src.control_plane.connectors.egress import (
-    EgressDenied,
     EgressBroker,
-    EgressRequestFailed,
+    EgressDenied,
     EgressPolicy,
+    EgressRequestFailed,
     ResolvedDestination,
     _secure_tls_context,
     validate_destination,
     validate_redirect,
 )
-from src.control_plane.connectors import egress as egress_module
 
 
 class EgressSecurityTests(unittest.TestCase):

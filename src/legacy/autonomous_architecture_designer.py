@@ -4,8 +4,9 @@ Subsystem #93: Generates structurally sound, energy-efficient buildings and
 urban plans using multi-objective generative design, FEM structural analysis,
 parametric BIM output (IFC), LEED/BREEAM optimization, and seismic safety verification.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import Dict
+
 
 @dataclass
 class ArchitecturalDesignReport:

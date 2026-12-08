@@ -10,7 +10,6 @@ from backend.arin.perception import (
     revoke_perception_ticket,
 )
 
-
 NOW = datetime(2026, 9, 18, 10, 0, tzinfo=timezone.utc)
 
 

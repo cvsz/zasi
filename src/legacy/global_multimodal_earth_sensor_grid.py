@@ -4,9 +4,8 @@ Subsystem #137: Ingests 50 Billion multimodal environmental IoT, seismic, atmosp
 and oceanographic sensors worldwide, performing distributed sub-millisecond edge fusion
 and dynamic counterfactual planetary environmental anomaly prediction.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
-import time
+from dataclasses import dataclass
+
 
 @dataclass
 class PlanetarySensorTelemetry:

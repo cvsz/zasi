@@ -2,7 +2,8 @@ r"""
 Symbolic AST Expression Parser for Arbitrary Invariants
 """
 import ast
-from typing import Dict, Any
+from typing import Any, Dict
+
 
 class SymbolicExpressionEvaluator:
     @staticmethod

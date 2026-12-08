@@ -4,8 +4,8 @@ Subsystem #110: Simulates magnetic confinement star-lifting, helioseismic resona
 mass ejection, and main-sequence stellar lifespan extension to extract raw fusion
 fuels (Hydrogen, Helium-3) from stars while preventing premature supernova.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class StarLiftingReport:

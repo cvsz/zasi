@@ -80,7 +80,7 @@ docker-build:
 	docker build -t zasi:32.0.0 .
 
 docker-run:
-	docker run --rm -p 127.0.0.1:8080:8080 -e ZASI_API_KEY="$${ZASI_API_KEY:?ZASI_API_KEY must be set}" -e ZASI_CORS_ORIGINS="$${ZASI_CORS_ORIGINS:-http://localhost:8080}" zasi:32.0.0
+	docker run --rm -p 0.0.0.0:8080:8080 -e ZASI_API_KEY="$${ZASI_API_KEY:?ZASI_API_KEY must be set}" -e ZASI_CORS_ORIGINS="$${ZASI_CORS_ORIGINS:-http://0.0.0.0:8080}" zasi:32.0.0
 
 ci: test-all sbom docker-build
 

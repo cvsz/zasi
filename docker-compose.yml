@@ -6,7 +6,7 @@ services:
     image: zasi-jarvis:32.0.2-control-plane
     container_name: zasi-jarvis
     ports:
-      - "127.0.0.1:8080:8080"
+      - "0.0.0.0:8080:8080"
     volumes:
       - zasi-data:/app/data
     environment:
@@ -36,7 +36,7 @@ services:
         - CMD
         - python3
         - -c
-        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health/ready', timeout=3)
+        - import urllib.request; urllib.request.urlopen('http://0.0.0.0:8080/health/ready', timeout=3)
       interval: 30s
       timeout: 5s
       retries: 3

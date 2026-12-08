@@ -4,7 +4,7 @@ Simulates magnetohydrodynamic (MHD) plasma stability, toroidal magnetic field cu
 and runaway electron suppression under formal safety constraints.
 """
 from dataclasses import dataclass
-from typing import Dict, Any
+
 
 @dataclass
 class TokamakPlasmaState:

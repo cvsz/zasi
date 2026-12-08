@@ -2,7 +2,8 @@ r"""
 Cooperative Multi-Agent Game Theory & Pareto Front Solver
 """
 from dataclasses import dataclass
-from typing import List, Dict, Any
+from typing import Dict, List
+
 
 @dataclass
 class ParetoSolution:

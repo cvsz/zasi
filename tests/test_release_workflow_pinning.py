@@ -2,7 +2,6 @@ import re
 import unittest
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 CRITICAL_WORKFLOWS = (
     ROOT / ".github" / "workflows" / "release.yml",

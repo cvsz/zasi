@@ -4,8 +4,8 @@ Subsystem #119: Proves consistency strengths, determinacy axioms, and inner mode
 theories across ZFC, Woodin cardinals, Supercompact cardinals, and transfinite ordinal
 arithmetic (epsilon_0, Gamma_0, Bachmann-Howard) using automated proof trees.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class TransfiniteProofReport:

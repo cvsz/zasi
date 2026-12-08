@@ -8,7 +8,6 @@ from backend.arin.perception_retention import (
     delete_retained_perception_content,
 )
 
-
 NOW = datetime(2026, 9, 18, 14, 0, tzinfo=timezone.utc)
 
 

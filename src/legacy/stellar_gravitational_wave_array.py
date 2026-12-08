@@ -2,8 +2,9 @@ r"""
 Subsystem #170: Stellar-Mass Gravitational Wave Interferometer Array
 Space-based nano-Hz and micro-Hz cosmological spacetime metric tensor survey.
 """
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
+
 
 @dataclass
 class GravitationalWaveSurveyReport:

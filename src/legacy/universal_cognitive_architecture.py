@@ -4,8 +4,9 @@ Subsystem #88: The apex cognitive layer that unifies all 88 ZASI subsystems unde
 a single meta-cognitive framework using active inference, free energy minimization,
 recursive world modeling, and continuous self-aware goal-directed orchestration.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict, Any
+from dataclasses import dataclass
+from typing import Any, Dict, List
+
 
 @dataclass
 class CognitiveSynthesisReport:

@@ -8,10 +8,10 @@ Features:
 - Biometric Voiceprint Speaker Identification (distinguishing verified founder voice from ambient speech)
 - Full Thai & Multilingual Voice Command Orchestration
 """
-from dataclasses import dataclass, field
-from typing import Callable, Dict, List, Any, Optional
-import hashlib
 import time
+from dataclasses import dataclass
+from typing import Any, Callable, Dict, List, Optional
+
 
 @dataclass
 class AudioWaveformPacket:
@@ -133,7 +133,7 @@ class JAVISVoiceMultimodalInterface:
         dims = dimensions_mm or {"length": 120.0, "width": 85.0, "height": 45.0}
         vol_cm3 = round((dims["length"] * dims["width"] * dims["height"]) / 1000.0, 2)
         mass_kg = round(vol_cm3 * 0.0039, 3)  # Density factor ~3.9 g/cm^3
-        
+
         payload = CADModelPayload(
             model_name=name,
             file_format=file_format.upper(),

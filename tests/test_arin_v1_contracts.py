@@ -4,7 +4,10 @@ import unittest
 
 from pydantic import ValidationError
 
-from src.control_plane.contracts.arin_v1 import ARIN_CONTRACT_VERSION, ArinContractEnvelope
+from src.control_plane.contracts.arin_v1 import (
+    ARIN_CONTRACT_VERSION,
+    ArinContractEnvelope,
+)
 
 
 class ArinV1ContractEnvelopeTests(unittest.TestCase):

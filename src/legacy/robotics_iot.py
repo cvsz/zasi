@@ -2,8 +2,8 @@ r"""
 Robotics, G-code Driver & Smart Facility IoT Controller
 """
 from dataclasses import dataclass
-from typing import List, Dict, Any, Optional
-from .verifier import SymbolicVerifier
+from typing import Dict, List
+
 
 @dataclass
 class GCodeBlock:

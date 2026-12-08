@@ -4,8 +4,8 @@ Subsystem #167: Implements Cubical Type Theory and higher inductive types (HITs)
 formulating constructive foundations of mathematics with automated constructive proofs
 for open Millennial problems (Riemann Hypothesis, BSD Conjecture) in HoTT.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class TypeTheoryOracleReport:

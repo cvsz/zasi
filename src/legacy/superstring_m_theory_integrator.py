@@ -4,8 +4,9 @@ Subsystem #105: Computes topological invariants (Euler characteristic, Hodge dia
 Chern classes) for 10D/11D superstring manifolds, simulating D-brane configurations,
 T-duality/S-duality transformations, and non-perturbative gauge group embeddings (E8xE8 / SO(32)).
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import Dict, List
+
 
 @dataclass
 class SuperstringCompactificationReport:

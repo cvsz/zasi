@@ -3,9 +3,9 @@ Live Linux OS Telemetry Hook & Process Supervisor
 """
 import os
 import time
-import subprocess
 from dataclasses import dataclass
-from typing import Dict, Any, List
+from typing import List
+
 
 @dataclass
 class SystemHostMetrics:

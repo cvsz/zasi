@@ -4,10 +4,9 @@ This slice intentionally tests the existing ModelsPage before any provider UI
 expansion. Browser-visible provider/model status must remain authenticated and
 read-only; provider credentials and mutation/actuation authority stay server-side.
 """
-from pathlib import Path
 import re
 import unittest
-
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COCKPIT = ROOT / "web" / "static" / "cockpit.tsx"

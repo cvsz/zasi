@@ -4,8 +4,9 @@ Subsystem #89: Delivers hyper-personalized AI education using Socratic dialogue,
 knowledge graph mastery tracking, spaced repetition scheduling, cognitive load
 optimization, and real-time misconception detection across all academic domains.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import Dict
+
 
 @dataclass
 class LearningSessionReport:

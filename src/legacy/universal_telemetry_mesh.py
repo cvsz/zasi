@@ -4,7 +4,7 @@ Aggregates telemetry from all 44 subsystems, orchestrates planetary-to-cosmic te
 and computes global thermodynamic efficiency across all constellations.
 """
 from dataclasses import dataclass
-from typing import Dict, List, Any
+
 
 @dataclass
 class UniversalTelemetrySnapshot:

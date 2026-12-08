@@ -4,8 +4,8 @@ Subsystem #109: Synthesizes Maxwell demon feedback loops at macroscopic scales,
 local thermodynamic phase space compression, and non-equilibrium steady state (NESS)
 cooling to locally decrease physical and informational entropy without violating global CPT.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class EntropyReversalReport:

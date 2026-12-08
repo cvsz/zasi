@@ -1,8 +1,11 @@
 import unittest
 from datetime import datetime, timezone
 
-from scripts.production_go_gate import GateError, REQUIRED_PRODUCTION_CHECKS, validate_evidence
-
+from scripts.production_go_gate import (
+    REQUIRED_PRODUCTION_CHECKS,
+    GateError,
+    validate_evidence,
+)
 
 COMMIT = "a" * 40
 PREVIOUS_COMMIT = "d" * 40

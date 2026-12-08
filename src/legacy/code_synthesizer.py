@@ -3,9 +3,9 @@ Neuro-Symbolic Code Synthesis & Autonomous AST Refactoring
 """
 import ast
 from dataclasses import dataclass
-from typing import Dict, List, Any, Optional
+
 from .verifier import SymbolicVerifier
-from .schemas import SystemState
+
 
 @dataclass
 class SynthesizedModule:

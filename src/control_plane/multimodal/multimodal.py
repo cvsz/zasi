@@ -19,7 +19,6 @@ import struct
 import zlib
 from typing import Any, Dict, Iterable, List, Sequence, Tuple
 
-
 MAX_ARTIFACT_BYTES = 16 * 1024 * 1024
 MAX_GEOMETRY_RECORDS = 2_000_000
 MAX_TOPOLOGY_RECORDS = 2_000_000

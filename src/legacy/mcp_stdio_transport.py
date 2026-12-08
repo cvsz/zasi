@@ -3,10 +3,12 @@ Standard I/O (stdio) Transport Adapter for MCP Protocol Server
 Enables direct CLI & IDE integration (e.g. Claude Desktop, VS Code, Antigravity)
 via JSON-RPC 2.0 standard input / standard output streams.
 """
-import sys
 import json
+import sys
 from typing import TextIO
+
 from .mcp_protocol_server import MCPProtocolServer
+
 
 class MCPStdioTransport:
     def __init__(self, mcp_server: MCPProtocolServer):

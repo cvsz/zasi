@@ -4,8 +4,8 @@ Subsystem #151: Coordinates macroscopic $10^{18}$ GHZ entangled states across
 astronomical baselines, verifying Clauser-Horne-Shimony-Holt (CHSH) Bell inequality
 violations at the Tsirelson quantum bound ($2\sqrt{2}$) with zero loophole leakage.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class NonLocalEntanglementReport:

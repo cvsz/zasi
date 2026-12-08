@@ -1,6 +1,9 @@
 import unittest
 
-from scripts.world_room_realtime_evidence import RealtimeEvidenceError, validate_realtime_evidence
+from scripts.world_room_realtime_evidence import (
+    RealtimeEvidenceError,
+    validate_realtime_evidence,
+)
 
 
 def phase():

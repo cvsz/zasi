@@ -4,8 +4,9 @@ Subsystem #85: Implements distance-7 surface code error correction, minimum-weig
 perfect matching (MWPM) decoding, magic state distillation, transversal gates, and
 full fault-tolerant universal quantum computation with <10⁻¹⁵ logical error rates.
 """
-from dataclasses import dataclass, field
-from typing import List, Tuple
+from dataclasses import dataclass
+from typing import List
+
 
 @dataclass
 class QECLogicalQubitReport:

@@ -4,8 +4,8 @@ Subsystem #126: Synthesizes novel mathematical concepts, meta-languages, and
 higher-order ontological frameworks beyond standard human semantic representation,
 mapping unbounded abstract latent manifolds into executable symbolic theorem systems.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class SemanticConceptReport:

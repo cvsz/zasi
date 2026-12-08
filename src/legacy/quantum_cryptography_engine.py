@@ -4,8 +4,10 @@ Subsystem #68: Implements post-quantum cryptographic protocols (Kyber-1024,
 Dilithium-5), quantum key distribution with photon polarization, and certified
 quantum random number generation via vacuum state fluctuations.
 """
+import hashlib
+import os
 from dataclasses import dataclass
-import hashlib, os
+
 
 @dataclass
 class QKDKeyExchangeReport:

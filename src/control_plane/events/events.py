@@ -7,7 +7,6 @@ from typing import Callable, Dict, Optional
 
 from ..storage import ControlPlaneStore
 
-
 OutboxHandler = Callable[[Dict[str, object]], None]
 
 

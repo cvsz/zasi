@@ -8,7 +8,6 @@ from typing import Any, Tuple
 
 from ..identity import hash_token
 
-
 _FIXED_WINDOW_SCRIPT = """
 local count = redis.call('INCRBY', KEYS[1], 1)
 if count == 1 then

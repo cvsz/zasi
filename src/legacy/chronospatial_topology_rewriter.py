@@ -4,8 +4,9 @@ Subsystem #113: Simulates topological transitions in pseudo-Riemannian manifolds
 performing surgery along spacelike cobordisms, resolving singularities via stringy
 flips/flops, and dynamically reconfiguring spacetime light-cone connectivity.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import Dict
+
 
 @dataclass
 class TopologySurgeryReport:

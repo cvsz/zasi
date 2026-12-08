@@ -1,55 +1,47 @@
 """
 Comprehensive End-to-End Test Suite for All 28 ZASI Subsystems
 """
-import unittest
-import os
 import gc
+import os
 import tempfile
+import unittest
 import warnings
+
 from src import (
-    SystemState,
-    Proposal,
-    SymbolicVerifier,
-    NeuralSpeculator,
-    NeuralSymbolicReasoner,
-    OptimizationCandidate,
-    RSIController,
-    DynamicHypergraphMemory,
-    PersistentHypergraphStorage,
-    MCTSPlanner,
-    AlignmentGovernor,
-    AdversarialDebateArena,
-    CounterfactualWorldSimulator,
     ActionActuatorEngine,
-    JITMicrokernelSynthesizer,
-    InterconnectFabric,
-    ComputeNode,
-    AutonomousSuperintelligenceDaemon,
-    DistributedWorkerPool,
-    RaftConsensusCoordinator,
-    FoundationModelAdapter,
-    LeanTheoremProverBridge,
+    AdversarialDebateArena,
     AdversarialStressTester,
-    AutonomousSelfCompiler,
-    CausalDiscoveryEngine,
-    MultiAgentGameSolver,
-    CryptographicInvariantLedger,
-    QuantumThermodynamicOptimizer,
-    P2PGossipSwarm,
+    AlignmentGovernor,
     AutonomousCodeSynthesizer,
-    MicroVMSandbox,
+    AutonomousSelfCompiler,
     CapabilityDisabled,
-    ZeroKnowledgeProofEngine,
-    ModelEpistemicProtocol,
-    DysonComputeOrchestrator,
+    CausalDiscoveryEngine,
     ComputeConstellation,
+    CounterfactualWorldSimulator,
+    CryptographicInvariantLedger,
+    DistributedWorkerPool,
+    DynamicHypergraphMemory,
+    DysonComputeOrchestrator,
+    FoundationModelAdapter,
     JAVISVoiceMultimodalInterface,
-    AudioWaveformPacket,
-    MultimodalVisualFrame,
-    RoboticsIoTController,
+    JITMicrokernelSynthesizer,
+    LeanTheoremProverBridge,
+    MicroVMSandbox,
+    ModelEpistemicProtocol,
+    MultiAgentGameSolver,
+    MultiPersonaTacticalSwarm,
     OSTelemetrySupervisor,
-    MultiPersonaTacticalSwarm
+    P2PGossipSwarm,
+    PersistentHypergraphStorage,
+    Proposal,
+    QuantumThermodynamicOptimizer,
+    RaftConsensusCoordinator,
+    RoboticsIoTController,
+    SymbolicVerifier,
+    SystemState,
+    ZeroKnowledgeProofEngine,
 )
+
 
 class TestZASISubsystems(unittest.TestCase):
 
@@ -213,7 +205,7 @@ class TestZASISubsystems(unittest.TestCase):
         robotics = RoboticsIoTController(max_workspace_mm=200.0)
         gcode = robotics.generate_verified_gcode([{"x": 50.0, "y": 50.0, "z": 10.0}])
         self.assertTrue(gcode.safety_boundary_verified)
-        
+
         # Test out of bounds rejection
         bad_gcode = robotics.generate_verified_gcode([{"x": 500.0, "y": 50.0, "z": 10.0}])
         self.assertFalse(bad_gcode.safety_boundary_verified)
@@ -259,7 +251,7 @@ class TestZASISubsystems(unittest.TestCase):
         self.assertEqual(report.branch, "main")
 
     def test_webxr_spatial_hud_streamer(self):
-        from src import WebXRSpatialHUDStreamer, SpatialGestureEvent
+        from src import SpatialGestureEvent, WebXRSpatialHUDStreamer
         streamer = WebXRSpatialHUDStreamer()
         frame = streamer.generate_webxr_frame_packet(
             hypergraph_node_count=12,
@@ -407,8 +399,10 @@ class TestZASISubsystems(unittest.TestCase):
     # ----- Transports, Annealers & Pod Clusters (v12.0.0) -----
 
     def test_mcp_stdio_transport(self):
+        import io
+        import json
+
         from src import MCPProtocolServer, MCPStdioTransport
-        import io, json
         mcp = MCPProtocolServer()
         transport = MCPStdioTransport(mcp)
         in_stream = io.StringIO(json.dumps({"jsonrpc": "2.0", "id": 101, "method": "initialize"}) + "\n")

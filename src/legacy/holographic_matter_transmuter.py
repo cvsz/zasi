@@ -4,8 +4,8 @@ Subsystem #97: Simulates beam-target spallation, laser-plasma wakefield accelera
 and low-energy nuclear reactions (LENR) to synthesize ultra-pure radioisotopes,
 transuranic elements, and exotic metamaterials at single-atom precision.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class MatterTransmutationReport:

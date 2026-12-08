@@ -4,8 +4,8 @@ Subsystem #122: Dynamically regulates negative energy density distributions via
 squeezed quantum vacuum Casimir resonators, mitigating Hawking radiation accumulation
 inside the warp bubble and stabilizing superluminal velocities up to 10c safely.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class WarpBubbleStabilizationReport:

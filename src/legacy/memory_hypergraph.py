@@ -2,7 +2,8 @@ r"""
 Universal Dynamic Memory & Neural-Symbolic Hypergraph Store
 """
 from dataclasses import dataclass, field
-from typing import Dict, List, Set, Any, Optional
+from typing import Any, Dict, List, Optional, Set
+
 
 @dataclass
 class HyperEdge:
@@ -30,7 +31,7 @@ class DynamicHypergraphMemory:
             if node_id not in self.nodes:
                 self.insert_entity(node_id, {"name": node_id})
             self.nodes[node_id]["links"].add(edge_id)
-        
+
         self.edges[edge_id] = HyperEdge(
             edge_id=edge_id,
             nodes=node_ids,
@@ -42,7 +43,7 @@ class DynamicHypergraphMemory:
         """Retrieves associative subgraph for zero-hallucination factual grounding."""
         if active_focus not in self.nodes:
             return {"focus": active_focus, "associated_facts": []}
-        
+
         connected_edges = self.nodes[active_focus]["links"]
         facts = []
         for edge_id in connected_edges:

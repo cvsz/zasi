@@ -4,8 +4,8 @@ Subsystem #141: Coordinates direct air capture (DAC) arrays with underground bas
 in-situ carbon mineralization, permanently turning captured CO2 into solid calcite
 and magnesite minerals within months at gigaton planetary scale.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class CarbonMineralizationReport:

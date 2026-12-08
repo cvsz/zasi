@@ -5,7 +5,8 @@ NAS, and Bayesian hyperparameter optimization to discover Pareto-optimal
 model architectures for any target hardware within compute budgets.
 """
 from dataclasses import dataclass
-from typing import List, Dict, Tuple
+from typing import Dict
+
 
 @dataclass
 class NASArchitectureResult:

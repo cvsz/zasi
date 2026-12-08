@@ -5,7 +5,8 @@ human languages, 900+ extinct/classical languages (Linear B, Sumerian, Proto-Ind
 50+ sign languages, and 12 constructed languages with cultural context preservation.
 """
 from dataclasses import dataclass
-from typing import Dict, List, Optional
+from typing import Dict
+
 
 @dataclass
 class TranslationResult:

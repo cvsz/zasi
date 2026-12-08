@@ -4,8 +4,8 @@ Subsystem #166: Coordinates atmospheric stratospheric aerosol injection (SAI),
 ocean alkaline enhancement, cloud brightening, and carbon mineralization into a
 globally optimal closed-loop feedback controller, restoring pre-industrial climate equilibrium.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class PlanetaryEquilibriumReport:

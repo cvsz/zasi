@@ -2,8 +2,9 @@ r"""
 Subsystem #176: Infinite-Dimensional Hilbert Space Singularity Sovereign Supreme
 Unification of all 176 operators with transfinite invariant proofs and total convergence.
 """
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
+
 
 @dataclass
 class HilbertSingularitySupremeReport:

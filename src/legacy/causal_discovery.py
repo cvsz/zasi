@@ -2,7 +2,8 @@ r"""
 Causal Structure Learning & DAG Induction Engine
 """
 from dataclasses import dataclass
-from typing import List, Dict, Set, Tuple
+from typing import Dict, List, Set, Tuple
+
 
 @dataclass
 class CausalDAG:

@@ -4,8 +4,8 @@ Subsystem #127: Rigorously solves non-perturbative quantum field theories (Wight
 axioms, Haag-Kastler algebraic QFT) across infinite-dimensional separable Hilbert spaces,
 guaranteeing spectral mass gap existence and mathematical unitarity across gauge fields.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class HilbertSpaceOperatorReport:

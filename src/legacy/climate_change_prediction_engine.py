@@ -4,8 +4,9 @@ Subsystem #82: Full Earth System Model with atmospheric chemistry, ocean circula
 (AMOC), ice sheet dynamics, carbon cycle feedbacks, and tipping point detection
 at 25km resolution out to 2150 under SSP scenarios with uncertainty quantification.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import Dict, List
+
 
 @dataclass
 class ClimateProjectionReport:

@@ -4,8 +4,8 @@ Subsystem #162: Dynamically shifts electroweak Higgs vacuum expectation values (
 modulating $W^\pm / Z^0$ boson masses in localized subatomic volumes to accelerate beta decays,
 neutralize radioactive isotopes, and transmute heavy actinides into stable elements.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class ElectroweakTransmutationReport:

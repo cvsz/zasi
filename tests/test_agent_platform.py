@@ -717,9 +717,9 @@ class ModelGatewayTests(unittest.TestCase):
 
 class AgentPlannerTests(unittest.TestCase):
     def setUp(self):
-        from src.control_plane.orchestration.agent_planner import AgentPlanner
-        from src.control_plane.execution import ToolDefinition, ToolRegistry
+        from src.control_plane.execution import ToolRegistry
         from src.control_plane.governance.policy import PolicyEngine
+        from src.control_plane.orchestration.agent_planner import AgentPlanner
 
         self.store = ControlPlaneStore(":memory:")
         self.store.initialize()
@@ -921,9 +921,9 @@ class AgentRuntimeTests(unittest.TestCase):
         os.environ.setdefault("ZASI_HOST", "127.0.0.1")
         os.environ.setdefault("ZASI_PORT", "8080")
         os.environ.setdefault("ZASI_API_KEY", "test-key")
-        from src.control_plane.orchestration.agent_runtime import register_agent_runtime
         from src.control_plane.config import Settings
         from src.control_plane.execution import ToolRegistry
+        from src.control_plane.orchestration.agent_runtime import register_agent_runtime
 
         self.store = ControlPlaneStore(":memory:")
         self.store.initialize()
@@ -941,7 +941,10 @@ class AgentRuntimeTests(unittest.TestCase):
         self.store.close()
 
     def test_sandbox_does_not_create_execution(self):
-        from src.control_plane.orchestration.agent_contracts import AgentCreateRequest, AgentSandboxRequest
+        from src.control_plane.orchestration.agent_contracts import (
+            AgentCreateRequest,
+            AgentSandboxRequest,
+        )
 
         created = self.service.create_agent(
             tenant_id="tenant-a",
@@ -969,7 +972,6 @@ class AgentRuntimeTests(unittest.TestCase):
     def test_start_execution_creates_pending_approval(self):
         from src.control_plane.orchestration.agent_contracts import (
             AgentCreateRequest,
-            AgentExecutionRequest,
         )
 
         created = self.service.create_agent(
@@ -1000,7 +1002,6 @@ class AgentRuntimeTests(unittest.TestCase):
         from src.control_plane.orchestration.agent_contracts import (
             AgentApprovalDecisionRequest,
             AgentCreateRequest,
-            AgentExecutionRequest,
         )
 
         created = self.service.create_agent(
@@ -1048,7 +1049,6 @@ class AgentRuntimeTests(unittest.TestCase):
     def test_rejection_marks_execution_rejected_without_handler(self):
         from src.control_plane.orchestration.agent_contracts import (
             AgentCreateRequest,
-            AgentExecutionRequest,
         )
 
         created = self.service.create_agent(
@@ -1105,7 +1105,6 @@ class AgentRuntimeTests(unittest.TestCase):
     def test_idempotency_replay_returns_existing_execution(self):
         from src.control_plane.orchestration.agent_contracts import (
             AgentCreateRequest,
-            AgentExecutionRequest,
         )
 
         created = self.service.create_agent(

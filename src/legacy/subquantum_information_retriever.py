@@ -4,8 +4,9 @@ Subsystem #117: Reconstructs deterministic Bohmian quantum pilot-wave trajectori
 and non-equilibrium subquantum microstates, extracting hidden informational variables
 at scales beneath standard quantum uncertainty limits without thermodynamic loss.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import List
+
 
 @dataclass
 class BohmianTrajectoryReport:

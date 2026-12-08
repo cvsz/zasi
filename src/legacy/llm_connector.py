@@ -1,11 +1,11 @@
 r"""
 Neural Foundation Model & Vector Embedding Adapter
 """
-import os
-import json
 import math
-from typing import List, Dict, Any, Optional
+from typing import List
+
 from .schemas import Proposal, SystemState
+
 
 class FoundationModelAdapter:
     def __init__(self, model_name: str = "gemini-3.7-flash", temperature: float = 0.7):

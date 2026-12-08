@@ -4,8 +4,9 @@ Subsystem #124: Sustains macroscopic quantum entanglement and Bose-Einstein
 condensation (BEC) at room temperature (300K) across trillion-atom polariton
 cavities and organic semiconductor exciton-polariton lattices.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import List
+
 
 @dataclass
 class MacroQuantumCoherenceReport:

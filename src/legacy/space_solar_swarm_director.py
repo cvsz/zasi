@@ -4,7 +4,7 @@ Directs gigawatt-scale coherent 5.8 GHz microwave power beams from orbital solar
 to terrestrial rectenna arrays with adaptive atmospheric phase correction.
 """
 from dataclasses import dataclass
-from typing import Dict, List, Any
+
 
 @dataclass
 class SolarBeamTelemetry:

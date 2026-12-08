@@ -4,8 +4,8 @@ Subsystem #146: Synthesizes synthetic 4-dimensional spatial crystal lattices
 projected into 3D physical matter (quasi-crystals with icosahedral and hyper-cubic symmetry),
 yielding ultra-high fracture toughness metamaterials and room-temperature superconductors.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class MatterLatticeReport:

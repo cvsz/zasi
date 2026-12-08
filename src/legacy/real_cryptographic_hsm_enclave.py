@@ -4,8 +4,8 @@ Subsystem #135: Interfaces with FIPS 140-3 Level 4 physical HSMs and AMD SEV-SNP
 Intel SGX / ARM CCA hardware secure enclaves, verifying cryptographic attestation
 quotes, zero-knowledge signing, and post-quantum ML-KEM/ML-DSA keys.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class HSMEnclaveAttestation:

@@ -3,7 +3,8 @@ Model-to-Model Epistemic Protocol (MEP) & Synthetic Telepathy
 """
 import math
 from dataclasses import dataclass
-from typing import List, Dict, Any
+from typing import Any, Dict, List
+
 
 @dataclass
 class LatentThoughtPacket:

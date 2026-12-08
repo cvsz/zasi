@@ -4,9 +4,11 @@ Subsystem #71: Implements Vector Symbolic Architecture (VSA) with 10,000-dimensi
 hypervectors for ultra-fast noise-resistant associative memory, concept bundling,
 binding operations, and similarity search in O(1) hardware-parallel time.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict, Optional
-import random, hashlib
+import hashlib
+import random
+from dataclasses import dataclass
+from typing import Dict, List
+
 
 @dataclass
 class HypervectorMemoryTrace:

@@ -1,5 +1,6 @@
-from typing import List, Dict, Any
-from .schemas import Proposal, VerificationResult, SystemState
+from typing import List
+
+from .schemas import Proposal, SystemState, VerificationResult
 
 try:
     import z3
@@ -8,6 +9,7 @@ except ImportError:
     HAS_Z3 = False
 
 from .ast_parser import SymbolicExpressionEvaluator
+
 
 class SymbolicVerifier:
     def __init__(self, invariants: List[str]):

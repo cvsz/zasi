@@ -1,7 +1,8 @@
 import unittest
 
-from scripts.production_go_gate import GateError, validate_evidence
 from test_production_go_gate import COMMIT, NOW, evidence, rulesets
+
+from scripts.production_go_gate import GateError, validate_evidence
 
 
 class RollbackWorldRoomEvidenceTests(unittest.TestCase):

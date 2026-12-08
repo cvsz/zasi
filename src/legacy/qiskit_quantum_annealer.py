@@ -4,7 +4,8 @@ Simulates transverse-field Ising Hamiltonians H = -sum(J_ij * s_i * s_j) - sum(h
 for NP-hard combinatorial trajectory optimization under quantum tunneling constraints.
 """
 from dataclasses import dataclass
-from typing import Dict, List, Any
+from typing import List
+
 
 @dataclass
 class AnnealingTrajectoryResult:

@@ -9,11 +9,15 @@ action digest before the simulator handler is invoked.
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
 import json
-import os
-from typing import Any, Dict, FrozenSet, Optional, Tuple
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, FrozenSet, Optional
 
+from ..connectors.model_gateway import ModelGateway
+from ..execution import ActionBroker, ActionWorker, ToolRegistry
+from ..governance.policy import PolicyEngine
+from ..identity import issue_id
+from ..storage import ControlPlaneStore
 from .agent_contracts import (
     AgentApprovalDecisionRequest,
     AgentCreateRequest,
@@ -24,16 +28,10 @@ from .agent_contracts import (
 from .agent_models import (
     AgentVersionSpec,
     BudgetPolicy,
-    ModelSelection,
     action_digest,
 )
 from .agent_planner import AgentPlanner
 from .agent_tools import register_agent_tools
-from ..execution import ActionBroker, ActionWorker, ToolRegistry
-from ..identity import issue_id
-from ..connectors.model_gateway import ModelGateway
-from ..governance.policy import PolicyEngine
-from ..storage import ConflictError, ControlPlaneStore, NotFoundError
 
 
 class AgentServiceError(Exception):

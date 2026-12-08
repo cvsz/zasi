@@ -11,7 +11,6 @@ from pydantic import Field
 
 from .contracts import StrictModel
 
-
 ARIN_CONTRACT_VERSION = "arin.v1"
 ArinContractVersion = Literal["arin.v1"]
 

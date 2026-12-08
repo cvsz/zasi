@@ -4,8 +4,8 @@ Subsystem #133: Implements 3GPP Release 18/19 5G Core (5GC) & 6G sub-THz radio,
 delivering 100 Gbps user plane throughput, massive machine-type communications
 (mMTC), and URLLC sub-millisecond radio slicing across LEO satellite constellations.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class NetworkSliceTelemetry:

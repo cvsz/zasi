@@ -3,8 +3,9 @@ Neuromorphic Chip Interface — Intel Loihi 2 / IBM NorthPole SNN Executor
 Subsystem #65: Spiking Neural Network (SNN) compilation and execution on
 neuromorphic hardware with sub-milliwatt, 1000x energy efficiency over GPU.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import Dict, List
+
 
 @dataclass
 class NeuromorphicExecutionReport:

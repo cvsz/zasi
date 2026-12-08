@@ -4,7 +4,8 @@ Zero-Knowledge STARK Invariant Proofs (ZK-ASI Layer)
 import hashlib
 import json
 from dataclasses import dataclass
-from typing import Dict, Any, List
+from typing import Any, Dict, List
+
 
 @dataclass
 class ZKProof:

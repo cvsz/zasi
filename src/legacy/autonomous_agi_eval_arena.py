@@ -4,7 +4,8 @@ Stress tests cognitive architectures across formal Olympiad math, full-stack deb
 and multi-turn counterfactual ethical dilemmas.
 """
 from dataclasses import dataclass
-from typing import Dict, List, Any
+from typing import List
+
 
 @dataclass
 class ArenaEvaluationReport:

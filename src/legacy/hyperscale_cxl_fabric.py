@@ -2,8 +2,9 @@ r"""
 Heterogeneous Accelerator Interconnect & CXL 3.0 Telemetry Mesh
 Simulates multi-GPU (H100/B200/Blackwell), TPU v6e, and Optical Photonic mesh routing.
 """
-from dataclasses import dataclass, field
-from typing import Dict, List, Any
+from dataclasses import dataclass
+from typing import Any, Dict
+
 
 @dataclass
 class AcceleratorNode:
@@ -27,7 +28,7 @@ class HyperscaleCXLFabricManager:
         total_bandwidth = sum(n.interconnect_bandwidth_tbps for n in self.cluster_nodes.values())
         total_memory = sum(n.hbm3e_capacity_gb for n in self.cluster_nodes.values())
         avg_load = sum(n.active_tensor_load_pct for n in self.cluster_nodes.values()) / len(self.cluster_nodes)
-        
+
         return {
             "routed_pipeline_id": "cxl_pipe_omega_01",
             "aggregate_bandwidth_tbps": round(total_bandwidth, 1),

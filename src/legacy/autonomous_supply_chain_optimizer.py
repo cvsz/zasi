@@ -4,8 +4,9 @@ Subsystem #86: Optimizes end-to-end global supply chains across 180 countries,
 predicting disruptions (geopolitical, climate, port congestion), re-routing shipments
 in real-time using multi-modal transport optimization and digital twin simulation.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import Dict
+
 
 @dataclass
 class SupplyChainOptimizationReport:

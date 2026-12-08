@@ -4,8 +4,8 @@ Subsystem #114: Harnesses quantum telecloning, macroscopic EPR entangled Bell pa
 and non-radiative near-field resonant optical waveguides to transmit multi-gigawatt
 power wirelessly with zero line-of-sight dissipation and instant load response.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class EntangledPowerBeamReport:
