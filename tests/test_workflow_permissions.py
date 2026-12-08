@@ -1,9 +1,8 @@
 """Regression tests for least-privilege GitHub Actions defaults."""
 
-from pathlib import Path
 import re
 import unittest
-
+from pathlib import Path
 
 WORKFLOW_DIR = Path(__file__).parents[1] / ".github" / "workflows"
 DEPENDENCY_REVIEW_PIN = re.compile(

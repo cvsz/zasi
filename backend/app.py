@@ -5,15 +5,25 @@ routes remain available only as explicit read-only or retired compatibility
 responses; they are not imported into this application.
 """
 
-from contextlib import asynccontextmanager
-from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
 import asyncio
 import hashlib
 import json
 import os
+from contextlib import asynccontextmanager
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, AsyncGenerator, AsyncIterator, Dict, FrozenSet, Iterator, Optional, Sequence, Union
+from typing import (
+    Any,
+    AsyncGenerator,
+    AsyncIterator,
+    Dict,
+    FrozenSet,
+    Iterator,
+    Optional,
+    Sequence,
+    Union,
+)
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -27,25 +37,18 @@ from backend.compatibility import COMPATIBILITY_ROUTES
 from backend.frontend_assets import frontend_dist_path
 from backend.readiness import _artifact_release_commit
 from backend.readiness import probe as readiness_probe
-from src.control_plane.config import ConfigurationError, Settings
 from src.control_plane.briefing import BriefingAggregator
-from src.control_plane.contracts import IntentCreateRequest, RiskTier
+from src.control_plane.config import ConfigurationError, Settings
 from src.control_plane.connectors import ConnectorRegistry
-from src.control_plane.execution import ActionBroker, ToolDefinition, ToolRegistry
+from src.control_plane.contracts import IntentCreateRequest, RiskTier
 from src.control_plane.events import OutboxDispatcher
-from src.control_plane.identity import hash_token, issue_id, issue_token, optional_bearer
-from src.control_plane.redaction import sanitize_persisted_payload
-from src.control_plane.orchestration.agent_runtime import (
-    AgentService,
-    AgentServiceError,
-    register_agent_runtime,
-)
-from src.control_plane.orchestration.agent_contracts import (
-    AgentApprovalDecisionRequest,
-    AgentCreateRequest,
-    AgentExecutionRequest,
-    AgentSandboxRequest,
-    AgentVersionCreateRequest,
+from src.control_plane.execution import ActionBroker, ToolDefinition, ToolRegistry
+from src.control_plane.governance.policy import PolicyEngine
+from src.control_plane.identity import (
+    hash_token,
+    issue_id,
+    issue_token,
+    optional_bearer,
 )
 from src.control_plane.multimodal import (
     ArtifactFormatError,
@@ -54,8 +57,18 @@ from src.control_plane.multimodal import (
     parse_cad_artifact,
     verify_artifact_digest,
 )
-from src.control_plane.governance.policy import PolicyEngine
-from src.control_plane.storage.redis_runtime import RedisRuntime
+from src.control_plane.orchestration.agent_contracts import (
+    AgentApprovalDecisionRequest,
+    AgentCreateRequest,
+    AgentExecutionRequest,
+    AgentSandboxRequest,
+    AgentVersionCreateRequest,
+)
+from src.control_plane.orchestration.agent_runtime import (
+    AgentServiceError,
+    register_agent_runtime,
+)
+from src.control_plane.redaction import sanitize_persisted_payload
 from src.control_plane.storage import (
     CURRENT_SCHEMA_VERSION,
     ConflictError,
@@ -64,6 +77,7 @@ from src.control_plane.storage import (
     ScopeViolation,
     _prepare_private_directory,
 )
+from src.control_plane.storage.redis_runtime import RedisRuntime
 
 
 class SessionRequest(BaseModel):
@@ -491,7 +505,9 @@ def create_app(
     settings = settings or Settings.from_mapping()
     if store is None:
         if settings.database_backend == "postgresql":
-            from src.control_plane.storage.postgres_storage import PostgresControlPlaneStore
+            from src.control_plane.storage.postgres_storage import (
+                PostgresControlPlaneStore,
+            )
 
             if not settings.database_url:
                 raise ConfigurationError("PostgreSQL profiles require ZASI_DATABASE_URL")
@@ -838,7 +854,7 @@ def create_app(
         """
         import urllib.request
 
-        proxy_url = os.environ.get("WORLD_ROOM_PROXY_URL", "http://127.0.0.1:8090").rstrip("/")
+        proxy_url = os.environ.get("WORLD_ROOM_PROXY_URL", "http://0.0.0.0:8090").rstrip("/")
         probe: dict = {"url": proxy_url, "reachable": False}
         try:
             with urllib.request.urlopen(proxy_url + "/health", timeout=5) as response:

@@ -1,5 +1,5 @@
-import hashlib
 import base64
+import hashlib
 import os
 import sqlite3
 import subprocess
@@ -9,6 +9,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from scripts.backup_control_plane import _restore_postgresql
+from src.control_plane.storage import ControlPlaneStore
 from src.control_plane.storage.backup import (
     BackupError,
     decrypt_file,
@@ -16,8 +18,6 @@ from src.control_plane.storage.backup import (
     open_sealed,
     seal,
 )
-from src.control_plane.storage import ControlPlaneStore
-from scripts.backup_control_plane import _restore_postgresql
 
 
 class EncryptedBackupTests(unittest.TestCase):

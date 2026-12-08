@@ -4,8 +4,8 @@ Subsystem #115: Models relativistic heavy-ion collisions, color-glass condensate
 chiral magnetic effects, and stable strangelet droplet synthesis to produce
 ultra-dense nuclear matter for next-generation femtometer-scale engineering.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class QGPForgeReport:

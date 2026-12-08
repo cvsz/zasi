@@ -1,6 +1,5 @@
-from pathlib import Path
 import re
-
+from pathlib import Path
 
 WORKFLOW = Path(".github/workflows/codeql.yml")
 ACTION_LINE = re.compile(r"^\s*-?\s*uses:\s+")

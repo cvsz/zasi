@@ -2,7 +2,8 @@ r"""
 Holographic WebXR Spatial Reality Streaming & Gesture Interface
 """
 from dataclasses import dataclass
-from typing import Dict, List, Any
+from typing import Any, Dict
+
 
 @dataclass
 class SpatialGestureEvent:

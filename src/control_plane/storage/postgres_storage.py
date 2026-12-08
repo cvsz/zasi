@@ -9,15 +9,14 @@ sync methods used by the FastAPI application.
 from __future__ import annotations
 
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
+from pathlib import Path
 from typing import Any
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 from .storage import CURRENT_SCHEMA_VERSION, ControlPlaneStore
-
 
 _POSTGRES_SCHEMA_STATEMENTS = (
     """

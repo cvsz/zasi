@@ -5,8 +5,9 @@ real-time oversight of energy grids, climate systems, supply chains, healthcare,
 security, and all 96 ZASI subsystems into a unified planetary stewardship layer,
 enforcing global invariants and optimizing collective human flourishing.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict, Any
+from dataclasses import dataclass
+from typing import Dict, List
+
 
 @dataclass
 class PlanetaryOversightReport:

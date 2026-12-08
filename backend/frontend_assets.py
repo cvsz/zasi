@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 import sysconfig
+from pathlib import Path
 
 
 def frontend_dist_path() -> Path:

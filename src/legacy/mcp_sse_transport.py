@@ -2,8 +2,10 @@ r"""
 Server-Sent Events (SSE) & HTTP Streaming Transport for MCP Protocol Server
 Provides persistent HTTP SSE event streams for web clients, microservices, and distributed agents.
 """
-from typing import Dict, Any, Generator
+from typing import Any, Dict
+
 from .mcp_protocol_server import MCPProtocolServer
+
 
 class MCPSSETransport:
     def __init__(self, mcp_server: MCPProtocolServer):

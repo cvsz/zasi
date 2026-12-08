@@ -14,7 +14,6 @@ from unittest.mock import patch
 import backend.server as legacy_server
 from src.legacy.neural_audio_tts import NeuralAudioVoiceEngine
 
-
 # ---------------------------------------------------------------------------
 # 1. Retired REST routes return HTTP 410 fail-closed
 # ---------------------------------------------------------------------------
@@ -234,7 +233,7 @@ class JarvisAcousticProfileIdentifierTests(unittest.TestCase):
         self.assertEqual(
             result["acoustic_profile"],
             self._KNOWN_PROFILE,
-            f"Acoustic profile key changed — rename requires consumer migration evidence",
+            "Acoustic profile key changed — rename requires consumer migration evidence",
         )
 
     def test_acoustic_profile_grants_no_privileged_capability(self):
@@ -246,7 +245,7 @@ class JarvisAcousticProfileIdentifierTests(unittest.TestCase):
         We confirm the profile string is not a ToolRiskClass value or any
         other controlled enum in the ARIN tool contract.
         """
-        from backend.arin.tools import ToolRiskClass, OperationClass
+        from backend.arin.tools import OperationClass, ToolRiskClass
         all_controlled_values = {e.value for e in ToolRiskClass} | {e.value for e in OperationClass}
         self.assertNotIn(
             self._KNOWN_PROFILE.lower(),
@@ -260,14 +259,14 @@ class JarvisAcousticProfileIdentifierTests(unittest.TestCase):
         must fail validation (empty/invalid capability_id), confirming it is not
         a valid ARIN tool identifier.
         """
-        from backend.arin.tools import ToolCapabilityDescriptor, ToolCapabilityError, ToolRiskClass, OperationClass
         # Confirm the profile value does not satisfy the tool capability_id format
         # by ensuring it would not be accepted as-is in a LOW-risk read descriptor.
         # Actually, the profile is a valid non-empty string so it *could* be a key;
         # the guard is that no code registers it. We verify by introspection of the
         # zcoder adapter and tools module for any static descriptors containing this value.
-        import backend.arin.zcoder_adapter as adapter_mod
         import inspect
+
+        import backend.arin.zcoder_adapter as adapter_mod
         source = inspect.getsource(adapter_mod)
         self.assertNotIn(
             self._KNOWN_PROFILE,
@@ -355,6 +354,7 @@ class AliasAuthorityIsolationTests(unittest.TestCase):
         capability descriptor defined in the zcoder adapter or tools module.
         """
         import inspect
+
         import backend.arin.tools as tools_mod
         import backend.arin.zcoder_adapter as adapter_mod
         for mod in (tools_mod, adapter_mod):

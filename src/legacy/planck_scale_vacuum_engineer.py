@@ -4,8 +4,8 @@ Subsystem #107: Uses dynamic Casimir effect cavities, high-Q superconducting
 resonators, and squeezed quantum vacuum states to extract zero-point energy
 at the Planck length scale (1.616e-35 m) with negative thermodynamic entropy sink.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class VacuumHarvestingReport:

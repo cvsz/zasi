@@ -4,8 +4,8 @@ Subsystem #154: Engineers non-equilibrium vacuum polarization states within hydr
 clathrate superlattices, achieving stable room-temperature ($373\text{ K}$) and
 ambient-pressure ($1\text{ atm}$) zero-resistance superconductivity with high critical current.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class SuperconductorForgeReport:

@@ -10,13 +10,12 @@ configuration.
 
 from __future__ import annotations
 
+import errno
 import os
 import re
 import stat
-import errno
 from pathlib import Path
 from typing import FrozenSet, Mapping, Optional
-
 
 SYSTEMD_CREDENTIAL_PROVIDER = "systemd-credential"
 _ALLOWED_SECRET_NAMES: FrozenSet[str] = frozenset(

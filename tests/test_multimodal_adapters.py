@@ -15,7 +15,6 @@ from backend.app import create_app
 from src.control_plane.config import Settings
 from src.control_plane.storage import ControlPlaneStore
 
-
 STEP_FIXTURE = b"""ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('ZASI test part'),'2;1');
@@ -126,7 +125,10 @@ class MultimodalAdapterTests(unittest.TestCase):
 
     def test_malformed_step_is_rejected_instead_of_being_reported_as_geometry(self):
         try:
-            from src.control_plane.multimodal import ArtifactFormatError, parse_cad_artifact
+            from src.control_plane.multimodal import (
+                ArtifactFormatError,
+                parse_cad_artifact,
+            )
         except ModuleNotFoundError as exc:
             self.fail(f"source-backed multimodal adapter is missing: {exc}")
 
@@ -370,7 +372,10 @@ endsolid test
         self.assertIsNone(red_result["pixel_digest"])
 
     def test_png_decoder_rejects_dimensions_that_exceed_decoded_memory_bound(self):
-        from src.control_plane.multimodal import ArtifactFormatError, analyze_image_artifact
+        from src.control_plane.multimodal import (
+            ArtifactFormatError,
+            analyze_image_artifact,
+        )
 
         def chunk(kind: bytes, payload: bytes) -> bytes:
             return (
@@ -434,7 +439,10 @@ endsolid test
                 multimodal.analyze_image_artifact(oversized_stream, "image/png")
 
     def test_png_rejects_invalid_crc_bit_depth_and_interlaced_payload_length(self):
-        from src.control_plane.multimodal import ArtifactFormatError, analyze_image_artifact
+        from src.control_plane.multimodal import (
+            ArtifactFormatError,
+            analyze_image_artifact,
+        )
 
         def chunk(kind: bytes, payload: bytes, crc: int | None = None) -> bytes:
             return (
@@ -462,7 +470,10 @@ endsolid test
                 analyze_image_artifact(image, "image/png")
 
     def test_png_accepts_valid_narrow_adam7_and_rejects_invalid_filter_bytes(self):
-        from src.control_plane.multimodal import ArtifactFormatError, analyze_image_artifact
+        from src.control_plane.multimodal import (
+            ArtifactFormatError,
+            analyze_image_artifact,
+        )
 
         def chunk(kind: bytes, payload: bytes) -> bytes:
             return (
@@ -486,7 +497,10 @@ endsolid test
             analyze_image_artifact(adam7(b"\x05\x00"), "image/png")
 
     def test_jpeg_requires_scan_data_and_end_marker(self):
-        from src.control_plane.multimodal import ArtifactFormatError, analyze_image_artifact
+        from src.control_plane.multimodal import (
+            ArtifactFormatError,
+            analyze_image_artifact,
+        )
 
         frame_only = (
             b"\xff\xd8"

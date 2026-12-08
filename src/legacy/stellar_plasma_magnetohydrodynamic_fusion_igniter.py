@@ -4,8 +4,8 @@ Subsystem #164: Sustains proton-boron ($p\text{-}^{11}\text{B}$) aneutronic fusi
 in a high-beta field-reversed configuration (FRC) plasmoid, generating direct electrical
 power via magnetic flux compression with zero neutron activation and zero radioactive waste.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class AneutronicFusionReport:

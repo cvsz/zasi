@@ -1,6 +1,5 @@
 """Policy-controlled outbound HTTP with dual-stack SSRF defenses."""
 
-from dataclasses import dataclass
 import http.client
 import ipaddress
 import json
@@ -10,6 +9,7 @@ import socket
 import ssl
 import threading
 import time
+from dataclasses import dataclass
 from typing import Callable, FrozenSet, List, Optional, Tuple
 from urllib.parse import SplitResult, urljoin, urlsplit
 

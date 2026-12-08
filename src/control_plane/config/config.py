@@ -1,11 +1,11 @@
 """Fail-closed, immutable control-plane configuration."""
 
-from dataclasses import dataclass, field
 import hashlib
 import hmac
 import os
 import re
 import secrets
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Mapping, Optional, Tuple
 from urllib.parse import urlsplit
@@ -85,7 +85,7 @@ class Settings:
 
         origins_value = source.get("ZASI_CORS_ORIGINS")
         if origins_value is None and profile == "local":
-            origins = ("http://localhost:5173", "http://127.0.0.1:5173")
+            origins = ("http://localhost:5173", "http://0.0.0.0:5173")
         else:
             origins = tuple(
                 item.strip()
@@ -113,7 +113,7 @@ class Settings:
             ):
                 raise ConfigurationError("ZASI_CORS_ORIGINS contains an invalid origin")
 
-        host = source.get("ZASI_HOST", "127.0.0.1").strip()
+        host = source.get("ZASI_HOST", "0.0.0.0").strip()
         if not host:
             raise ConfigurationError("ZASI_HOST must not be empty")
         if profile in {"staging", "production"} and host in {"0.0.0.0", "::"}:

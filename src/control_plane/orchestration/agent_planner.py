@@ -13,8 +13,11 @@ risk tier and refuses to bypass scope requirements.
 
 from __future__ import annotations
 
-from typing import Any, Dict, FrozenSet, Mapping, Tuple
+from typing import Any, FrozenSet, Mapping, Tuple
 
+from ..execution import ToolRegistry
+from ..governance.policy import PolicyEngine
+from ..storage import ControlPlaneStore
 from .agent_models import (
     AgentVersionSpec,
     PlanStep,
@@ -22,10 +25,6 @@ from .agent_models import (
     action_digest,
     canonicalize_action_payload,
 )
-from ..execution import ToolDefinition, ToolRegistry
-from ..governance.policy import PolicyEngine
-from ..storage import ControlPlaneStore
-
 
 _RISK_BY_TOOL = {
     "knowledge.search": "R0",

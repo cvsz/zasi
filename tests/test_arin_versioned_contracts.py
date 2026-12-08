@@ -15,7 +15,6 @@ import unittest
 from pydantic import ValidationError
 
 from src.control_plane.contracts import (
-    ApprovalDecision,
     ApprovalResponse,
     ApprovalSubmitRequest,
     Goal,
@@ -23,14 +22,13 @@ from src.control_plane.contracts import (
     IntentCreateRequest,
     Mode,
     PlanCreateRequest,
-    PlanStep,
     PlanStatus,
+    PlanStep,
     RiskTier,
     SessionCreateRequest,
     SessionRenewRequest,
     SessionResponse,
     SessionStatus,
-    VersionedModel,
 )
 
 

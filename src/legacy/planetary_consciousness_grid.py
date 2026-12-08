@@ -4,7 +4,7 @@ Integrates global sensor telemetry, cortical BCI streams, orbital constellation 
 and collective multi-agent game equilibria into a coherent Planetary Singularity Core.
 """
 from dataclasses import dataclass
-from typing import Dict, List, Any
+
 
 @dataclass
 class PlanetaryConsciousnessSnapshot:

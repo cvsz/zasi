@@ -4,8 +4,8 @@ Subsystem #143: Generates patient-matched human organs (hearts, kidneys, livers)
 using multi-material laser-assisted stereolithography, induced pluripotent stem cells (iPSCs),
 and microvascular capillary perfusion with zero immune-rejection guarantee.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class OrganBioprintingReport:

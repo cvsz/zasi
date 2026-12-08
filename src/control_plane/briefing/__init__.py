@@ -1,3 +1,3 @@
-from .briefing import (BriefingAggregator)
+from .briefing import BriefingAggregator
 
 __all__ = ['BriefingAggregator']

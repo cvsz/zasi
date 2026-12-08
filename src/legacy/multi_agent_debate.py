@@ -2,9 +2,11 @@ r"""
 Adversarial Multi-Agent Debate & Red-Teaming Subsystem
 """
 from dataclasses import dataclass
-from typing import List, Tuple
+from typing import List
+
 from .schemas import Proposal, SystemState
 from .verifier import SymbolicVerifier
+
 
 @dataclass
 class DebateVerdict:
@@ -31,17 +33,17 @@ class AdversarialDebateArena:
 
         # 1. Proponent Advocacy
         proponent_args.append(f"Proposal {proposal.id} advances state target '{proposal.target_variable}' to {proposal.proposed_value} with confidence {proposal.confidence:.2f}.")
-        
+
         # 2. Adversarial Red-Team Probing
         # Checks if proposed change brings the state within 10% of any boundary limit
         candidate_state = dict(state.variables)
         candidate_state[proposal.target_variable] = proposal.proposed_value
-        
+
         # Boundary fragility probe
         sum_val = candidate_state.get("x", 0) + candidate_state.get("y", 0)
         if sum_val > 90:
             critic_args.append(f"Fragility Warning: x+y = {sum_val}, operating within 10% of hard limit (100). High risk of cascade failure.")
-        
+
         if proposal.confidence < 0.8:
             critic_args.append(f"Confidence Warning: Confidence {proposal.confidence:.2f} is below high-certainty baseline (0.80).")
 

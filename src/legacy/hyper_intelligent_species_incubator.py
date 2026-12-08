@@ -4,8 +4,8 @@ Subsystem #111: Synthesizes synthetic genome architectures, digital consciousnes
 substrates, substrate-independent neuromorphic architectures, and evolutionary
 meta-genomes capable of thriving across high-radiation deep space environments.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class SpeciesIncubationReport:

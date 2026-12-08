@@ -1,10 +1,11 @@
 r"""
 Counterfactual World Model & Physics/Causal Simulator
 """
-import copy
 from dataclasses import dataclass
-from typing import Dict, List, Tuple, Optional
+from typing import Dict, List, Optional
+
 from .schemas import Proposal, SystemState
+
 
 @dataclass
 class SimulationBranch:

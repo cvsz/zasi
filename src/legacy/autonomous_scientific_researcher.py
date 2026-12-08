@@ -4,8 +4,9 @@ Subsystem #74: Full closed-loop autonomous science: reads arXiv/PubMed corpus,
 generates novel falsifiable hypotheses, designs experiments, interprets results,
 writes and iterates papers, and simulates adversarial peer review.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import Dict
+
 
 @dataclass
 class ScientificDiscoveryReport:

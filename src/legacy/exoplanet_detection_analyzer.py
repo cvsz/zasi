@@ -5,7 +5,8 @@ analysis, fits Mandel-Agol transit models, analyzes atmospheric spectra for
 biosignatures (O2, CH4, H2O), and scores planetary habitability using ESI.
 """
 from dataclasses import dataclass
-from typing import List, Optional
+from typing import List
+
 
 @dataclass
 class ExoplanetReport:

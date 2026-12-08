@@ -7,7 +7,8 @@ import shutil
 import subprocess
 import time
 from dataclasses import dataclass
-from typing import Dict, List, Any
+from typing import List
+
 
 @dataclass
 class GitCommitReport:

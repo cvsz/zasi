@@ -3,7 +3,8 @@ Recursive Zero-Knowledge zk-SNARK / Halo2 Proof Aggregator
 Aggregates heterogeneous execution trace proofs into a single succinct $O(1)$ recursive verification envelope.
 """
 from dataclasses import dataclass
-from typing import Dict, List, Any
+from typing import List
+
 
 @dataclass
 class RecursiveSNARKProof:

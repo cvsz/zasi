@@ -4,8 +4,8 @@ Subsystem #140: Decodes high-bandwidth event-camera visual data (1,000,000 pixel
 10,000 fps) into biomimetic retinal ganglion cell spike trains, transmitting directly
 to the optic chiasm and primary visual cortex (V1) with sub-millisecond latency.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class VisualProstheticTelemetry:

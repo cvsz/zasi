@@ -2,11 +2,11 @@ import os
 import unittest
 from unittest.mock import Mock
 
+from src.control_plane.storage import CURRENT_SCHEMA_VERSION
 from src.control_plane.storage.postgres_storage import (
     _POSTGRES_SCHEMA_STATEMENTS,
     _PostgresConnection,
 )
-from src.control_plane.storage import CURRENT_SCHEMA_VERSION
 from src.control_plane.storage.redis_runtime import RedisRuntime
 
 

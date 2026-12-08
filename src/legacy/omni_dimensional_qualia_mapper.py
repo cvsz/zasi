@@ -4,8 +4,9 @@ Subsystem #108: Maps high-dimensional phenomenological experience spaces,
 qualia topologies, cross-modal synesthesia manifolds, and subjective conscious states
 onto formal topological fiber bundles over integrated informational manifolds.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import Dict, List
+
 
 @dataclass
 class QualiaManifoldState:

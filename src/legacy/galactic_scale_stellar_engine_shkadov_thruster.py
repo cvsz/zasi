@@ -4,8 +4,8 @@ Subsystem #157: Models asymmetric parabolic stellar radiation mirrors (Shkadov T
 and Caplan engines around stars, exerting net directional thrust ($10^{18}\text{ N}$)
 to steer entire solar systems through the galaxy and avoid supernovae corridors.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class StellarEngineReport:

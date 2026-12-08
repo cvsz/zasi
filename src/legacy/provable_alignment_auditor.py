@@ -4,7 +4,8 @@ Subsystem #62: Inspects latent representations for deceptive alignment,
 activation steering vectors, and computes linear logic proof certificates.
 """
 from dataclasses import dataclass
-from typing import Dict, List, Any
+from typing import List
+
 
 @dataclass
 class ProvableAlignmentCertificate:

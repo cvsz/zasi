@@ -6,7 +6,8 @@ monitoring Tensor Core utilization, HBM3e temperature, PCIe/NVLink bandwidth, an
 import shutil
 import subprocess
 from dataclasses import dataclass
-from typing import Dict, List, Any, Optional
+from typing import List
+
 
 @dataclass
 class GPUDeviceMetrics:

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 import signal
 import sys
 import threading
+from pathlib import Path
 from typing import Optional, Sequence
 
 # Allow the checked-in CLI to run directly from a source checkout without
@@ -18,8 +18,8 @@ if __package__ in {None, ""}:
 from backend.app import create_app
 from src.control_plane.config import ConfigurationError, Settings
 from src.control_plane.execution import ActionWorker
-from src.control_plane.storage.postgres_storage import PostgresControlPlaneStore
 from src.control_plane.storage import ControlPlaneStore
+from src.control_plane.storage.postgres_storage import PostgresControlPlaneStore
 
 
 def _build_store(settings: Settings):

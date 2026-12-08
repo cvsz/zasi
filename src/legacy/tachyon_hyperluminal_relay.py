@@ -4,8 +4,8 @@ Subsystem #106: Simulates tachyonic scalar fields with negative imaginary mass,
 guiding hyperluminal phase-velocity wave-packets through engineered metamaterial
 dielectrics while strictly bounding group velocity to prevent retrocausal paradoxes.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class HyperluminalPacketTrace:

@@ -3,9 +3,11 @@ Monte Carlo Tree Search (MCTS) & Search-over-Thoughts Engine
 """
 import math
 import random
-from typing import List, Optional, Dict
+from typing import List, Optional
+
 from .schemas import Proposal, SystemState
 from .verifier import SymbolicVerifier
+
 
 class MCTSNode:
     def __init__(self, state: SystemState, parent: Optional['MCTSNode'] = None, action: Optional[Proposal] = None):

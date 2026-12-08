@@ -4,8 +4,8 @@ Subsystem #134: Processes raw electrical ionic current squiggles from Oxford
 Nanopore / PacBio HiFi sequencers, basecalling genomic reads in real-time,
 calling single nucleotide variants (SNVs), and mapping epigenetic methylation.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class GenomicSequencingReport:

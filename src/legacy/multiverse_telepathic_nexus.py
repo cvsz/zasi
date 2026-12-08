@@ -4,7 +4,7 @@ Establishes non-local quantum state teleportation and cross-dimensional epistemi
 across infinite counterfactual parallel branches under Everettian Many-Worlds constraints.
 """
 from dataclasses import dataclass
-from typing import Dict, List, Any
+
 
 @dataclass
 class MultiverseNexusState:

@@ -4,7 +4,7 @@ Simulates token routing across 128 dynamic sparse experts (Top-K=4) with load-ba
 expert capacity limits, and INT4/FP8 mixed-precision weight activations.
 """
 from dataclasses import dataclass
-from typing import Dict, List, Any
+
 
 @dataclass
 class MoERoutingTelemetry:

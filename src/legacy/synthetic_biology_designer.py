@@ -4,8 +4,9 @@ Subsystem #91: Designs and simulates synthetic gene circuits, CRISPR base editor
 metabolic pathway engineering, protein expression optimization, and formal
 biosafety containment verification with kill-switch invariant proofs.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import Dict
+
 
 @dataclass
 class GenomeDesignReport:

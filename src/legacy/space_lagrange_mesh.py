@@ -4,7 +4,8 @@ Orchestrates gravitational wave telemetry, laser inter-satellite links (ISL),
 and Earth-Moon-Mars deep space relays.
 """
 from dataclasses import dataclass
-from typing import Dict, List, Any
+from typing import Any, Dict
+
 
 @dataclass
 class OrbitalRelayStation:
@@ -25,7 +26,7 @@ class SpaceLagrangeMeshOrchestrator:
     def compute_deep_space_routing_table(self) -> Dict[str, Any]:
         total_throughput = sum(r.laser_uplink_gbps for r in self.relays.values())
         avg_fidelity = sum(r.quantum_entanglement_fidelity for r in self.relays.values()) / len(self.relays)
-        
+
         return {
             "mesh_id": "DEEP_SPACE_OMEGA_CONSTELLATION",
             "active_relays": len(self.relays),

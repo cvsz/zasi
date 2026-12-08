@@ -4,8 +4,10 @@ P2P Decentralized Swarm & Hypergraph Gossip Protocol
 import hashlib
 import time
 from dataclasses import dataclass
-from typing import List, Dict, Set, Any
+from typing import Any, Dict, Set
+
 from .memory_hypergraph import DynamicHypergraphMemory
+
 
 @dataclass
 class SwarmPeer:
@@ -40,7 +42,7 @@ class P2PGossipSwarm:
         }
         msg_hash = hashlib.sha256(str(payload).encode()).hexdigest()
         self.gossip_history.add(msg_hash)
-        
+
         return {
             "gossip_hash": msg_hash,
             "peers_reached": len(self.peers),

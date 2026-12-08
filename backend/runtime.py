@@ -16,7 +16,6 @@ import uvicorn
 
 from src.control_plane.config import Settings
 
-
 DEFAULT_BACKLOG: Final[int] = 2048
 
 

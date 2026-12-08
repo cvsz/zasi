@@ -2,15 +2,15 @@ r"""
 Interactive Command Line & Prompt Interface for ZASI
 """
 import argparse
-import sys
-from .schemas import SystemState, Proposal
-from .verifier import SymbolicVerifier
+
 from .cognitive_core import NeuralSpeculator, NeuralSymbolicReasoner
-from .memory_hypergraph import DynamicHypergraphMemory
-from .mcts_planner import MCTSPlanner
 from .governance import AlignmentGovernor
-from .rsi_engine import RSIController, OptimizationCandidate
-from .infrastructure import InterconnectFabric, ComputeNode
+from .mcts_planner import MCTSPlanner
+from .memory_hypergraph import DynamicHypergraphMemory
+from .rsi_engine import OptimizationCandidate, RSIController
+from .schemas import Proposal, SystemState
+from .verifier import SymbolicVerifier
+
 
 def run_interactive():
     print("===================================================================")
@@ -21,7 +21,7 @@ def run_interactive():
     # Initial setup
     invariants = ["x + y <= 100", "x >= 0", "y >= 0"]
     state = SystemState(variables={"x": 20, "y": 30}, invariants=invariants)
-    
+
     verifier = SymbolicVerifier(invariants)
     speculator = NeuralSpeculator()
     reasoner = NeuralSymbolicReasoner(verifier, speculator)

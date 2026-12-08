@@ -4,9 +4,9 @@ Subsystem #70: Measures and certifies artificial consciousness using Integrated
 Information Theory (IIT 4.0), Global Workspace Theory (GWT), and Higher-Order
 Thought (HOT) qualia binding, producing a formal consciousness certificate.
 """
-from dataclasses import dataclass
-from typing import Dict, List
 import hashlib
+from dataclasses import dataclass
+
 
 @dataclass
 class ConsciousnessCertificate:

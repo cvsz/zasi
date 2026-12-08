@@ -13,13 +13,13 @@ import base64
 import binascii
 import json
 import os
-import sqlite3
-from dataclasses import asdict
-from pathlib import Path
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
+from dataclasses import asdict
+from pathlib import Path
 from typing import Any, Optional, Sequence, Tuple
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
@@ -28,6 +28,8 @@ from urllib.parse import quote, unquote, urlsplit, urlunsplit
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from src.control_plane.config.secrets import SecretProviderError, read_secret
+from src.control_plane.storage import _prepare_private_sqlite_path
 from src.control_plane.storage.backup import (
     BackupError,
     BackupMetadata,
@@ -35,8 +37,6 @@ from src.control_plane.storage.backup import (
     open_sealed,
 )
 from src.control_plane.storage.postgres_storage import PostgresControlPlaneStore
-from src.control_plane.config.secrets import SecretProviderError, read_secret
-from src.control_plane.storage import _prepare_private_sqlite_path
 
 
 def _read_backup_key() -> bytes:

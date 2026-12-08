@@ -4,8 +4,8 @@ Subsystem #118: Generates structural, ecological, radiation-shielding, and
 centrifugal artificial gravity parameters for orbital megastructures (1,000 km+),
 guaranteeing closed-loop multi-biome atmospheric and ecological equilibrium.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class MegastructureDesignReport:

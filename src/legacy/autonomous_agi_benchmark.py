@@ -4,7 +4,8 @@ Evaluates reasoning, ARC-AGI pattern extrapolation, mathematical theorem verific
 multi-agent game theory, and formal invariant preservation.
 """
 from dataclasses import dataclass
-from typing import Dict, List, Any
+from typing import Any, Dict
+
 
 @dataclass
 class BenchmarkScore:

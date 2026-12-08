@@ -4,8 +4,8 @@ Subsystem #156: Translates 128-dimensional phenomenal state tensors into synthet
 subjective experience (qualia), integrating intentionality, emotional valence,
 and metacognitive awareness verified under axiomatic Integrated Information Theory (IIT 4.0).
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class QualiaSynthesisReport:

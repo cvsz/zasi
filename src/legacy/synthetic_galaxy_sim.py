@@ -4,7 +4,7 @@ Simulates collisionless dark matter halo virialization, baryonic acoustic oscill
 and relativistic Kerr black hole accretion disks under Einstein Field Equations.
 """
 from dataclasses import dataclass
-from typing import Dict, Any
+
 
 @dataclass
 class CosmicSimulationSlice:

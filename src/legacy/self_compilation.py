@@ -11,7 +11,7 @@ import json
 import logging
 import time
 from dataclasses import dataclass
-from typing import Callable, Any, Dict, Set
+from typing import Any, Callable, Dict, Set
 
 # --------------------------------------------------------------------------- #
 # Exec Audit Trail                                                              #

@@ -4,7 +4,7 @@ Subsystem #64: Extends higher-order logic (HOL), modal epistemic logic,
 and categorical sheaf semantics for automated proof synthesis across mathematical domains.
 """
 from dataclasses import dataclass
-from typing import Dict, List, Any
+
 
 @dataclass
 class FormalSheafProof:

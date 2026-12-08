@@ -4,8 +4,8 @@ Subsystem #150: Solves 4D Euclidean SU(3) Lattice Quantum Chromodynamics (LQCD),
 computing flux tube gluon string tension (1 GeV/fm), hadron mass spectra, and
 quark confinement mechanics with exact non-perturbative continuum limit proofs.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class QCDLatticeReport:

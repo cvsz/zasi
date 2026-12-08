@@ -2,8 +2,9 @@ r"""
 Subsystem #173: Trans-Galactic Dark Matter Axion Haloscope Detector
 Primordial axion field resonance and Sikivie microwave resonant cavity array.
 """
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
+
 
 @dataclass
 class AxionHaloscopeReport:

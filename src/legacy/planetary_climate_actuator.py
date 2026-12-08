@@ -4,7 +4,7 @@ Simulates stratospheric aerosol injection (SAI), solar radiation management (SRM
 and ocean alkalinity enhancement under thermodynamic planetary boundary constraints.
 """
 from dataclasses import dataclass
-from typing import Dict, Any
+
 
 @dataclass
 class ClimateActuationPlan:

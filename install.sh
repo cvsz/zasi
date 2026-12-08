@@ -86,7 +86,7 @@ from src.control_plane.config import Settings
 settings = Settings.from_mapping({
     "ZASI_PROFILE": "local",
     "ZASI_API_KEY": "installer-validation-only",
-    "ZASI_CORS_ORIGINS": "http://127.0.0.1:8080",
+    "ZASI_CORS_ORIGINS": "http://0.0.0.0:8080",
 })
 app = create_app(settings=settings)
 assert app.title == "ZASI Governed Control Plane"

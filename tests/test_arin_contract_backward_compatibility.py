@@ -9,7 +9,6 @@ import unittest
 
 from scripts.generate_arin_contract_artifacts import build_openapi_components
 
-
 SUPPORTED_VERSION = "1.0.0"
 EXPECTED_REQUIRED = {
     "Goal": {"verb", "object"},

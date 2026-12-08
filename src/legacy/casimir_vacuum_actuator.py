@@ -2,8 +2,9 @@ r"""
 Subsystem #172: Quantum Vacuum Casimir Force Actuator Core
 Sub-nanometer nanomechanical energy harvester modulating QED zero-point fluctuations.
 """
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
+
 
 @dataclass
 class CasimirActuatorReport:

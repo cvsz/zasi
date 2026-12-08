@@ -8,7 +8,6 @@ from typing import Any, Dict, List, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-
 RiskTier = Literal["R0", "R1", "R2", "R3", "R4", "R5"]
 Mode = Literal[
     "observe",

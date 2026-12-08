@@ -10,7 +10,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, Iterable, List, Optional
 
-
 KNOWN_CONNECTORS = ("github", "email", "calendar", "files", "web")
 
 

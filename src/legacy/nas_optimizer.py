@@ -2,7 +2,8 @@ r"""
 Neural Architecture Search (NAS) & JIT Microkernel Synthesizer
 """
 from dataclasses import dataclass
-from typing import List, Dict, Any
+from typing import Dict, List
+
 
 @dataclass
 class KernelCandidate:
@@ -23,12 +24,12 @@ class JITMicrokernelSynthesizer:
         flops = 2.0
         for dim in tensor_dims:
             flops *= dim
-        
+
         ir = f"; Specialized JIT Kernel for {operation} across dims {tensor_dims}\n"
         ir += f"define void @kernel_{operation}(float* %A, float* %B, float* %C) #0 {{\n"
-        ir += f"    ; Vectorized loop with tile size 64\n"
-        ir += f"    ret void\n"
-        ir += f"}}"
+        ir += "    ; Vectorized loop with tile size 64\n"
+        ir += "    ret void\n"
+        ir += "}"
 
         candidate = KernelCandidate(
             kernel_id=f"jit_{operation}_{'_'.join(map(str, tensor_dims))}",

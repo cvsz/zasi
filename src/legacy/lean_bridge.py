@@ -7,7 +7,8 @@ import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass
-from typing import List, Dict, Any, Optional
+from typing import Dict
+
 
 @dataclass
 class FormalProofResult:
@@ -29,7 +30,7 @@ class LeanTheoremProverBridge:
         import ast
         try:
             tree = ast.parse(formula, mode="eval")
-            
+
             def eval_node(node):
                 if isinstance(node, ast.Expression):
                     return eval_node(node.body)
@@ -94,7 +95,7 @@ theorem {theorem_name} (x y : Nat) (h_bound : x + y ≤ {bound}) :
                 verified = (proc.returncode == 0)
                 backend = "LEAN_4_NATIVE_KERNEL"
                 output = f"Lean 4 Native Engine: {proc.stdout.strip() or 'Goals verified.'}"
-            except Exception as e:
+            except Exception:
                 verified = self._eval_presburger_decision_procedure("x + y <= bound", {"x": current_x, "y": current_y, "bound": bound})
                 backend = "PRESBURGER_OMEGA_DECISION_PROCEDURE"
                 output = f"Presburger Solver: {'Verified (Invariant Preserved)' if verified else 'Violation Detected'}"

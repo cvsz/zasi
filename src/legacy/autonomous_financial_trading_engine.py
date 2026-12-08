@@ -7,6 +7,7 @@ compliance (SEC/FINRA/MiFID II), and Sharpe-ratio maximizing portfolio construct
 from dataclasses import dataclass
 from typing import Dict, List
 
+
 @dataclass
 class TradingPerformanceReport:
     portfolio_id: str

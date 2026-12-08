@@ -4,8 +4,8 @@ Subsystem #145: Modulates trillion-electronvolt (TeV) muon and electron neutrino
 enabling unattenuated line-of-sight and through-planetary-core communication across
 interstellar and intergalactic distances with zero electromagnetic interference.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class NeutrinoCommsReport:

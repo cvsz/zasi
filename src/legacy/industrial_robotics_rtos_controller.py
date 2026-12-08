@@ -4,8 +4,9 @@ Subsystem #132: Real-time deterministic motor trajectory controller operating
 at 10 kHz cycle times over EtherCAT fieldbuses, safety-certified (ISO 10218),
 and orchestrating 6-DoF robotic manipulators and autonomous mobile robots (AMRs).
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import List
+
 
 @dataclass
 class RTOSControllerReport:

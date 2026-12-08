@@ -2,18 +2,17 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+import hmac
 import json
 import os
 import sqlite3
 import stat
 import threading
 import time
-import hmac
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 from ..identity import hash_token
-
 
 CURRENT_SCHEMA_VERSION = 12
 

@@ -2,8 +2,9 @@ r"""
 Subsystem #169: Tachyon-Mediated Retrocausal Error Mitigation Matrix
 Pre-decoherence quantum error cancellation and acausal parity stabilization.
 """
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
+
 
 @dataclass
 class RetrocausalQECReport:

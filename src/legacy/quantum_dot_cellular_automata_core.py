@@ -4,8 +4,8 @@ Subsystem #148: Executes electrostatic Coulombic quantum-dot logic operations at
 single-electron polarization states without electric current flow, achieving
 ultra-dense computational density (10^12 gates/cm^2) with near-zero heat dissipation.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class QCALogicReport:

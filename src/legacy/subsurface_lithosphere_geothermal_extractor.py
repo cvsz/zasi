@@ -4,8 +4,8 @@ Subsystem #139: Simulates supercritical hydro-thermal fracturing and closed-loop
 superdeep drilling (10 km+ depth) to harvest gigawatt-scale base-load geothermal
 energy directly from magma conduits with zero seismic-triggering invariant safety.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class GeothermalExtractionReport:

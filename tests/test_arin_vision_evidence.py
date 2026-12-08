@@ -3,9 +3,12 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from backend.arin.perception import PerceptionScope, issue_perception_ticket, revoke_perception_ticket
+from backend.arin.perception import (
+    PerceptionScope,
+    issue_perception_ticket,
+    revoke_perception_ticket,
+)
 from backend.arin.vision import VisionEvidence, record_vision_evidence
-
 
 NOW = datetime(2026, 9, 19, 1, 0, tzinfo=timezone.utc)
 

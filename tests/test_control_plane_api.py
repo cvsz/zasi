@@ -253,7 +253,6 @@ class ControlPlaneAPITests(unittest.IsolatedAsyncioTestCase):
             self.assertIn("error", body["proxy"])
 
     async def test_world_room_reports_live_proxy_contract(self):
-        import io
         from unittest import mock
 
         payload = json.dumps({"ok": True, "configured": False, "model": "gpt-realtime-2.1"}).encode()

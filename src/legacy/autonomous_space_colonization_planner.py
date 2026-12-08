@@ -4,8 +4,9 @@ Subsystem #95: Plans self-sustaining off-world colonies with ISRU (in-situ resou
 utilization), closed-loop life support (ECLSS) design, habitat structural analysis
 for radiation/pressure, food production via hydroponics, and autonomous resupply logistics.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import Dict
+
 
 @dataclass
 class ColonyDesignReport:

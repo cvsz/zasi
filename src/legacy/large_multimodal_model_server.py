@@ -4,8 +4,9 @@ Subsystem #73: Serves unified VLA models (Gemini Ultra / GPT-4o class) across
 text, image, video, audio, and action modalities with dynamic batching, KV-cache,
 speculative decoding, and sub-100ms TTFT at 1M+ concurrent requests.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict, Any, Optional
+from dataclasses import dataclass
+from typing import Any, Dict, List, Optional
+
 
 @dataclass
 class MultimodalInferenceResult:

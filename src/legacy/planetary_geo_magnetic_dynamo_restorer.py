@@ -4,8 +4,8 @@ Subsystem #147: Injects deep electromagnetic stator induction waves into molten 
 iron-nickel cores to stabilize planetary geomagnetic dynamos, shield magnetospheres
 from solar coronal mass ejections, and prevent atmospheric stripping.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+
 
 @dataclass
 class GeomagneticDynamoReport:

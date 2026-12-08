@@ -3,8 +3,9 @@ Calabi-Yau Manifold & Hyperspatial Dimensional Routing Engine
 Maps 10D/11D superstring compactifications, non-Abelian gauge bundles,
 and instanton transition topologies for hyper-dimensional tensor compression.
 """
-from dataclasses import dataclass, field
-from typing import Dict, List, Any
+from dataclasses import dataclass
+from typing import Dict
+
 
 @dataclass
 class HyperspatialRoutingPacket:

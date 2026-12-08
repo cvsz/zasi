@@ -1,7 +1,9 @@
 """Regression tests for deterministic ARIN v1 schema/client artifacts."""
 
-from scripts.generate_arin_contract_artifacts import build_openapi_components, build_typescript
-
+from scripts.generate_arin_contract_artifacts import (
+    build_openapi_components,
+    build_typescript,
+)
 
 EXPECTED_SCHEMAS = {
     "Goal",

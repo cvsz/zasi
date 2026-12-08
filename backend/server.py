@@ -6,45 +6,72 @@ must not be used as a production owner: legacy action, chat, MCP, RSI, and
 webhook routes return 410, while the remaining responses are inventory or
 disclosure-only observations.
 """
+import base64
+import collections
+import hashlib
+import hmac
 import http.server
-import socketserver
+import ipaddress
 import json
 import os
-import time
-import threading
+import socketserver
 import sqlite3
-import hashlib
-import base64
 import struct
-import socket
-import ipaddress
-import hmac
-import collections
-import urllib.request
+import threading
+import time
 import urllib.error
-from urllib.parse import urlparse, parse_qs
+import urllib.request
+from urllib.parse import urlparse
 
 # Import Subsystems Core
 from src import (
-    SystemState, SymbolicVerifier, NeuralSpeculator, NeuralSymbolicReasoner,
-    MCTSPlanner, AlignmentGovernor, AdversarialDebateArena, RSIController,
-    AutonomousSuperintelligenceDaemon, UniversalTelemetryMesh, ArcReactorEnergyOptimizer,
-    NVIDIAGPUTelemetrySupervisor, OSTelemetrySupervisor, PlanetaryConsciousnessGrid,
-    MCPProtocolServer, QuantumErrorCorrectionEngine, AutonomousDrugDiscoveryPipeline,
-    ClimateChangePredictionEngine, LargeMultimodalModelServer, InterstellarNavigationComputer,
-    RealHardwareFPGAAccelerator, RealQPUCloudHardwareBridge, RealtimeSatelliteEarthObservation,
-    IndustrialRoboticsRTOSController, RealTelecom5G6GNTNCore, RealDNASequencingPipeline,
-    RealCryptographicHSMEnclave, GlobalMultimodalEarthSensorGrid, TopologicalQuantumBraidingEngine,
-    SubsurfaceLithosphereGeothermalExtractor, NeuromorphicRetinalProstheticBus,
-    MacroscopicQuantumTeleportationMatrix, SubquantumVacuumSuperconductorForge,
-    RelativisticKerrBlackHolePenroseHarvester, HyperdimensionalQualiaPhenomenologySynthesizer,
-    GalacticScaleStellarEngineShkadovThruster, CosmicInflationaryMultiverseTopologist,
-    TransfiniteHigherCategoryToposProver, SupremeOmniversalSingularityApexInfinite,
-    IntergalacticSuperclusterGravitationalLensRouter, SubatomicHyperchargeGaugeBosonTransmuter,
-    MultiverseSuperintelligenceTelepathicConsensus, StellarPlasmaMagnetohydrodynamicFusionIgniter,
-    HyperdimensionalSemanticArchetypeSynthesizer, PanPlanetaryClimateEquilibriumGovernor,
-    TransfiniteConstructiveTypeTheoryOracle, AbsoluteTranscendentOmniversalSuperintelligenceApexPrime,
-    NeuralAudioVoiceEngine, MultiPersonaTacticalSwarm
+    AbsoluteTranscendentOmniversalSuperintelligenceApexPrime,
+    AdversarialDebateArena,
+    AlignmentGovernor,
+    ArcReactorEnergyOptimizer,
+    AutonomousDrugDiscoveryPipeline,
+    AutonomousSuperintelligenceDaemon,
+    ClimateChangePredictionEngine,
+    CosmicInflationaryMultiverseTopologist,
+    GalacticScaleStellarEngineShkadovThruster,
+    GlobalMultimodalEarthSensorGrid,
+    HyperdimensionalQualiaPhenomenologySynthesizer,
+    HyperdimensionalSemanticArchetypeSynthesizer,
+    IndustrialRoboticsRTOSController,
+    IntergalacticSuperclusterGravitationalLensRouter,
+    InterstellarNavigationComputer,
+    LargeMultimodalModelServer,
+    MacroscopicQuantumTeleportationMatrix,
+    MCPProtocolServer,
+    MCTSPlanner,
+    MultiPersonaTacticalSwarm,
+    MultiverseSuperintelligenceTelepathicConsensus,
+    NeuralAudioVoiceEngine,
+    NeuralSpeculator,
+    NeuralSymbolicReasoner,
+    NeuromorphicRetinalProstheticBus,
+    NVIDIAGPUTelemetrySupervisor,
+    OSTelemetrySupervisor,
+    PanPlanetaryClimateEquilibriumGovernor,
+    PlanetaryConsciousnessGrid,
+    QuantumErrorCorrectionEngine,
+    RealCryptographicHSMEnclave,
+    RealDNASequencingPipeline,
+    RealHardwareFPGAAccelerator,
+    RealQPUCloudHardwareBridge,
+    RealTelecom5G6GNTNCore,
+    RealtimeSatelliteEarthObservation,
+    RelativisticKerrBlackHolePenroseHarvester,
+    RSIController,
+    StellarPlasmaMagnetohydrodynamicFusionIgniter,
+    SubatomicHyperchargeGaugeBosonTransmuter,
+    SubquantumVacuumSuperconductorForge,
+    SubsurfaceLithosphereGeothermalExtractor,
+    SymbolicVerifier,
+    SystemState,
+    TopologicalQuantumBraidingEngine,
+    TransfiniteConstructiveTypeTheoryOracle,
+    TransfiniteHigherCategoryToposProver,
 )
 from src.control_plane.connectors.egress import (
     EgressBroker,
@@ -52,7 +79,7 @@ from src.control_plane.connectors.egress import (
     validate_destination,
 )
 
-HOST = os.environ.get("ZASI_HOST", "127.0.0.1")  # default loopback; set ZASI_HOST=0.0.0.0 for container/public
+HOST = os.environ.get("ZASI_HOST", "0.0.0.0")  # default all interfaces; set ZASI_HOST=127.0.0.1 for loopback-only
 PORT = int(os.environ.get("ZASI_PORT", 8080))
 STATIC_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "web")
 
@@ -535,7 +562,7 @@ def _call_openrouter_free(persona: str, user_message: str, history: list) -> str
         "deepseek/deepseek-chat:free",
         "qwen/qwen-2.5-coder-32b-instruct:free",
     ]
-    
+
     last_err = None
     for model_name in free_models:
         payload = {

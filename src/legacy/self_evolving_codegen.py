@@ -4,7 +4,7 @@ Autonomous syntax synthesis engine generating zero-cost memory-safe kernels,
 SIMD vectorization loops, and native foreign function interface (FFI) bindings.
 """
 from dataclasses import dataclass
-from typing import Dict, List, Any
+
 
 @dataclass
 class GeneratedPolyglotModule:

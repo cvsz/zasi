@@ -4,7 +4,11 @@ import unittest
 from pathlib import Path
 
 from src.control_plane.orchestration.scheduler import DurableScheduler
-from src.control_plane.storage import CURRENT_SCHEMA_VERSION, ConflictError, ControlPlaneStore
+from src.control_plane.storage import (
+    CURRENT_SCHEMA_VERSION,
+    ConflictError,
+    ControlPlaneStore,
+)
 
 
 class DurableSchedulerTests(unittest.TestCase):

@@ -4,9 +4,10 @@ Subsystem #129: Interfaces with real PCIe / AXI4-Stream FPGA bitstreams, compili
 custom systolic arrays, low-precision fixed-point matrix multiplication units,
 and hardware-accelerated SMT verification engines with sub-microsecond latency.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
 import time
+from dataclasses import dataclass
+from typing import Dict
+
 
 @dataclass
 class FPGAHardwareTelemetry:

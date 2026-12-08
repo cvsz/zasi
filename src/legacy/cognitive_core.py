@@ -1,6 +1,8 @@
 from typing import List, Optional
+
 from .schemas import Proposal, SystemState
 from .verifier import SymbolicVerifier
+
 
 class NeuralSpeculator:
     def __init__(self, temperature: float = 0.7):
@@ -21,7 +23,7 @@ class NeuralSymbolicReasoner:
     def reason_and_act(self, state: SystemState) -> Optional[Proposal]:
         print(f"\n[Cognitive Core] Reasoning over state: {state.variables}")
         candidates = self.speculator.propose_candidates(state)
-        
+
         valid_candidates = []
         for cand in candidates:
             v_res = self.verifier.verify_proposal(state, cand)

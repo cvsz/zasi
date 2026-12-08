@@ -4,8 +4,9 @@ Subsystem #94: Optimizes electricity grids with 100% renewables (solar/wind/
 hydro/geothermal), forecasts demand with 99.4% accuracy, dispatches battery
 storage and virtual power plants in real-time, and eliminates carbon at grid scale.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import Dict
+
 
 @dataclass
 class GridOptimizationReport:

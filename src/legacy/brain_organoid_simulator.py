@@ -4,8 +4,9 @@ Subsystem #83: High-fidelity in-silico brain organoid simulation with 100M
 multi-compartmental neurons, biophysical synapse dynamics, Hebbian+STDP learning,
 neurogenesis, apoptosis, and real-time EEG/LFP signal synthesis for drug discovery.
 """
-from dataclasses import dataclass, field
-from typing import List, Dict
+from dataclasses import dataclass
+from typing import Dict
+
 
 @dataclass
 class NeuralOrganoidState:

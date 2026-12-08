@@ -4,8 +4,8 @@ Subsystem #76: Predicts multi-chain protein complexes, antibody-antigen binding,
 RNA-protein interactions, and runs explicit-solvent molecular dynamics at
 nanosecond timescales with free energy perturbation (FEP) calculations.
 """
-from dataclasses import dataclass, field
-from typing import List, Optional
+from dataclasses import dataclass
+
 
 @dataclass
 class ProteinComplexStructure:

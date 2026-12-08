@@ -1,11 +1,12 @@
 r"""
 Persistent Hypergraph Database Layer with SQLite
 """
-import sqlite3
 import json
+import sqlite3
 from contextlib import closing
-from typing import Dict, List, Any, Optional
+
 from .memory_hypergraph import DynamicHypergraphMemory
+
 
 class PersistentHypergraphStorage:
     def __init__(self, db_path: str = "/home/cvsz/zasi/zasi_memory.db"):

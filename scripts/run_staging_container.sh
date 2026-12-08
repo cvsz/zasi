@@ -53,7 +53,7 @@ exec docker run --rm \
   -e ZASI_BACKUP_POLICY=managed-encrypted \
   -e ZASI_DATABASE_BACKEND=postgresql \
   -e ZASI_REDIS_KEY_PREFIX=zasi:staging \
-  -e ZASI_HOST=127.0.0.1 \
+  -e ZASI_HOST=0.0.0.0 \
   -e ZASI_PORT=8080 \
   -e ZASI_ALLOW_PUBLIC_BIND=no \
   -e ZASI_CORS_ORIGINS="$ZASI_STAGING_ORIGIN" \

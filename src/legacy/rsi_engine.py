@@ -1,6 +1,8 @@
-from typing import List, Callable
-from .schemas import Proposal, SystemState
+from typing import Callable, List
+
 from .cognitive_core import NeuralSymbolicReasoner
+from .schemas import Proposal, SystemState
+
 
 class OptimizationCandidate:
     def __init__(self, version_id: str, new_heuristic: Callable[[SystemState], List[Proposal]], speedup_factor: float):
@@ -15,7 +17,7 @@ class RSIController:
 
     def synthesize_and_validate_upgrade(self, upgrade_candidate: OptimizationCandidate, test_states: List[SystemState]) -> bool:
         print(f"\n[RSI Engine] Evaluating candidate upgrade {upgrade_candidate.version_id}...")
-        
+
         # 1. Formal Equivalence & Safety Invariant Check
         for state in test_states:
             proposals = upgrade_candidate.new_heuristic(state)
@@ -24,7 +26,7 @@ class RSIController:
                 if not res.is_valid:
                     print(f"  [RSI Rejection] Candidate {upgrade_candidate.version_id} generated unsafe branch: {res.safety_violations}")
                     return False
-        
+
         # 2. Performance Verification (Pareto Dominance)
         if upgrade_candidate.speedup_factor <= 1.0:
             print("  [RSI Rejection] Candidate provides no performance gain.")

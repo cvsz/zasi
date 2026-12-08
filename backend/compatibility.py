@@ -9,7 +9,6 @@ from __future__ import annotations
 
 from typing import Dict
 
-
 COMPATIBILITY_ROUTES: Dict[str, Dict[str, str]] = {
     "/api/status": {"method": "GET", "disposition": "read_only", "sunset": "v2"},
     "/api/telemetry": {"method": "GET", "disposition": "unavailable_disclosure", "sunset": "v2"},

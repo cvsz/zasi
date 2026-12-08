@@ -4,7 +4,7 @@ const { spawn } = require('child_process');
 const http = require('http');
 const { applyPackagedStateDefaults, resolveBackendLaunch } = require('./runtime');
 
-const BACKEND_ORIGIN = 'http://127.0.0.1:8080';
+const BACKEND_ORIGIN = 'http://0.0.0.0:8080';
 const READY_PATH = '/health/ready';
 const READY_TIMEOUT_MS = 15000;
 let mainWindow;
@@ -29,9 +29,9 @@ function startBackend(runtimeOptions = {}) {
   const launchEnv = {
     ...process.env,
     ZASI_PROFILE: process.env.ZASI_PROFILE || 'local',
-    ZASI_HOST: '127.0.0.1',
+    ZASI_HOST: '0.0.0.0',
     ZASI_PORT: '8080',
-    ZASI_CORS_ORIGINS: process.env.ZASI_CORS_ORIGINS || 'http://127.0.0.1:8080',
+    ZASI_CORS_ORIGINS: process.env.ZASI_CORS_ORIGINS || 'http://0.0.0.0:8080',
   };
   const launch = resolveBackendLaunch({
     ...runtimeOptions,

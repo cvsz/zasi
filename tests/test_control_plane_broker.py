@@ -6,8 +6,7 @@ from src.control_plane.execution import (
     ToolRegistry,
 )
 from src.control_plane.governance.policy import PolicyEngine
-from src.control_plane.storage import ControlPlaneStore
-from src.control_plane.storage import ConflictError
+from src.control_plane.storage import ConflictError, ControlPlaneStore
 
 
 class ControlPlaneBrokerTests(unittest.TestCase):
