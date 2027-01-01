@@ -13,7 +13,8 @@ permissions:
 jobs:
   backup-restore:
     name: Clean PostgreSQL backup restore rehearsal
-    runs-on: ubuntu-latest
+    # PostgreSQL client 16 is available in Ubuntu 24.04 LTS repositories.
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16-alpine
@@ -46,9 +47,12 @@ jobs:
       - name: Install PostgreSQL client
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends postgresql-client
-          pg_dump --version
-          pg_restore --version
+          # The service runs PostgreSQL 16. Newer client archives can emit
+          # settings (e.g., transaction_timeout) not supported by that server.
+          sudo apt-get install -y --no-install-recommends postgresql-client-16
+          /usr/lib/postgresql/16/bin/pg_dump --version | grep -E 'PostgreSQL\) 16\.'
+          /usr/lib/postgresql/16/bin/pg_restore --version | grep -E 'PostgreSQL\) 16\.'
+          echo "/usr/lib/postgresql/16/bin" >> "$GITHUB_PATH"
       - name: Build bundled cockpit and install project
         run: |
           npm ci --ignore-scripts --no-audit
@@ -116,6 +120,7 @@ jobs:
           PY
       - name: Run bounded rollback restore drill
         run: |
+          set -euo pipefail
           python scripts/rollback_drill.py --allow-local-rehearsal \
             | tee "$RUNNER_TEMP/rollback-drill.json"
       - name: Upload DR rehearsal evidence

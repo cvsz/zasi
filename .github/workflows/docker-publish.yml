@@ -6,6 +6,13 @@ on:
     tags: ['v*']
   pull_request:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      confirm_publish:
+        description: Explicitly authorize publishing the protected main commit to GHCR
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -77,7 +84,7 @@ jobs:
 
   docker-publish:
     name: Publish GHCR Docker Image
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && inputs.confirm_publish == true
     needs: docker-build
     runs-on: ubuntu-latest
     environment: container-publish
